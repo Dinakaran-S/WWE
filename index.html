@@ -256,7 +256,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .music-btn.playing { border-color: var(--clr-gold); color: var(--clr-gold); background: rgba(201,168,76,0.12); }
 .no-results { text-align: center; color: var(--clr-muted); font-size: 1.1rem; padding: 48px 0; grid-column: 1 / -1; }
 .heart-btn { position: absolute; top: 46px; right: 10px; background: rgba(10,10,10,0.7); border: 1px solid #333; border-radius: 50%; width: 34px; height: 34px; font-size: 1rem; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
-/* Compare button on card */
 .compare-add-btn { width: 100%; margin-top: 6px; padding: 9px 0; border-radius: var(--radius-sm); background: transparent; border: 1px solid rgba(201,168,76,0.3); color: var(--clr-gold); font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all var(--transition-fast); }
 .compare-add-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--clr-gold); }
 .compare-add-btn.added { background: rgba(201,168,76,0.2); border-color: var(--clr-gold); color: var(--clr-gold-lt); }
@@ -339,9 +338,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 #backToTop { display: none; position: fixed; bottom: calc(var(--player-h) + 16px); right: 24px; background: var(--clr-red); color: #fff; border: none; border-radius: 6px; padding: 10px 14px; font-size: 1rem; cursor: pointer; z-index: 999; font-family: var(--font-body); font-weight: 700; letter-spacing: 1px; transition: background var(--transition-fast), transform var(--transition-fast); }
 #backToTop:hover { background: var(--clr-red-dark); transform: translateY(-2px); }
 
-/* ═══════════════════════════════════════════════════════════════
-   ██ FULL MUSIC PLAYER BAR
-   ═══════════════════════════════════════════════════════════════ */
+/* ── MUSIC PLAYER BAR ───────────────────────────────────────── */
 #music-player {
   position: fixed;
   bottom: 0; left: 0; right: 0;
@@ -355,15 +352,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   padding: 0 20px;
   box-shadow: 0 -4px 30px rgba(0,0,0,0.8);
 }
-#music-player .player-thumb {
-  width: 52px; height: 52px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 2px solid rgba(201,168,76,0.4);
-  flex-shrink: 0;
-  background: #1a1a1a;
-  position: relative;
-}
+#music-player .player-thumb { width: 52px; height: 52px; border-radius: 8px; overflow: hidden; border: 2px solid rgba(201,168,76,0.4); flex-shrink: 0; background: #1a1a1a; position: relative; }
 #music-player .player-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 #music-player .player-info { min-width: 0; flex: 0 0 180px; }
 #player-track-name { font-family: var(--font-display); font-size: 1rem; letter-spacing: 1px; color: var(--clr-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
@@ -387,86 +376,22 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 #player-volume::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--clr-silver); cursor: pointer; }
 #player-idle-msg { font-size: 0.8rem; color: #444; font-weight: 600; letter-spacing: 1px; }
 
-/* ═══════════════════════════════════════════════════════════════
-   ██ SUPERSTAR PROFILE MODAL
-   ═══════════════════════════════════════════════════════════════ */
-#profile-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 20000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0,0,0,0.92);
-  backdrop-filter: blur(10px);
-  animation: fadeIn 0.25s ease;
-  padding: 20px;
-  overflow-y: auto;
-}
+/* ── PROFILE MODAL ──────────────────────────────────────────── */
+#profile-modal { position: fixed; inset: 0; z-index: 20000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.92); backdrop-filter: blur(10px); animation: fadeIn 0.25s ease; padding: 20px; overflow-y: auto; }
 #profile-modal.open { display: flex; }
-.profile-box {
-  background: var(--clr-card);
-  border: 1px solid var(--clr-border);
-  border-radius: 20px;
-  width: 100%;
-  max-width: 450px;
-  position: relative;
-  overflow: hidden;
-  animation: profileSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  margin: auto;
-}
-@keyframes profileSlideIn {
-  from { opacity: 0; transform: scale(0.88) translateY(40px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-.profile-close {
-  position: absolute;
-  top: 16px; right: 16px;
-  width: 38px; height: 38px;
-  background: rgba(0,0,0,0.6);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 50%;
-  color: #fff;
-  font-size: 1rem;
-  z-index: 10;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.2s;
-}
+.profile-box { background: var(--clr-card); border: 1px solid var(--clr-border); border-radius: 20px; width: 100%; max-width: 450px; position: relative; overflow: hidden; animation: profileSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); margin: auto; }
+@keyframes profileSlideIn { from { opacity: 0; transform: scale(0.88) translateY(40px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.profile-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); border-radius: 50%; color: #fff; font-size: 1rem; z-index: 10; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
 .profile-close:hover { background: var(--clr-red); }
-.profile-hero {
-  position: relative;
-  height: 500px;
-  overflow: hidden;
-}
-.profile-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 30%, var(--clr-card) 100%);
-}
-.profile-hero img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  filter: saturate(0.9);
-  transition: transform 0.6s ease;
-}
+.profile-hero { position: relative; height: 500px; overflow: hidden; }
+.profile-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, var(--clr-card) 100%); }
+.profile-hero img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: saturate(0.9); transition: transform 0.6s ease; }
 .profile-box:hover .profile-hero img { transform: scale(1.03); }
-.profile-brand-strip {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 4px;
-  z-index: 2;
-}
+.profile-brand-strip { position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 2; }
 .profile-brand-strip.raw { background: var(--raw-clr); }
 .profile-brand-strip.smackdown { background: var(--smkd-clr); }
 .profile-brand-strip.legend { background: var(--legend-clr); }
-.profile-badge-row {
-  position: absolute;
-  bottom: 16px; left: 20px;
-  z-index: 3;
-  display: flex; gap: 8px;
-}
+.profile-badge-row { position: absolute; bottom: 16px; left: 20px; z-index: 3; display: flex; gap: 8px; }
 .profile-body { padding: 0 28px 28px; }
 .profile-name { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); letter-spacing: 2px; line-height: 1; margin-bottom: 4px; color: var(--clr-text); }
 .profile-nickname { font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--clr-red); margin-bottom: 20px; }
@@ -482,89 +407,21 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .profile-music-btn:hover { background: linear-gradient(135deg, rgba(201,168,76,0.3), rgba(201,168,76,0.1)); box-shadow: 0 0 20px rgba(201,168,76,0.2); }
 .profile-music-btn.playing { background: var(--clr-gold); color: #111; }
 
-/* ═══════════════════════════════════════════════════════════════
-   ██ COMPARISON SECTION
-   ═══════════════════════════════════════════════════════════════ */
+/* ── COMPARISON ─────────────────────────────────────────────── */
 #comparison { background: var(--clr-bg); border-top: 1px solid var(--clr-border); }
 .compare-select-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; margin-bottom: 40px; }
 .compare-select-wrap { display: flex; flex-direction: column; gap: 8px; }
 .compare-select-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--clr-muted); text-align: center; }
-.compare-select {
-  width: 100%;
-  padding: 12px 16px;
-  background: var(--clr-card);
-  border: 1px solid var(--clr-border);
-  border-radius: 10px;
-  color: var(--clr-text);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
-  outline: none;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  padding-right: 36px;
-}
+.compare-select { width: 100%; padding: 12px 16px; background: var(--clr-card); border: 1px solid var(--clr-border); border-radius: 10px; color: var(--clr-text); font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none; transition: border-color 0.2s, box-shadow 0.2s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
 .compare-select:focus { border-color: var(--clr-red); box-shadow: 0 0 0 3px rgba(212,0,0,0.12); }
-.compare-vs-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
+.compare-vs-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
 .vs-text { font-family: var(--font-display); font-size: 3rem; color: var(--clr-red); letter-spacing: 4px; text-shadow: 0 0 20px rgba(212,0,0,0.5); line-height: 1; }
 .vs-line { width: 2px; height: 20px; background: linear-gradient(to bottom, transparent, var(--clr-red), transparent); }
-
-/* Comparison cards */
 #compare-result { display: none; }
 #compare-result.visible { display: block; animation: fadeSlideUp 0.5s ease; }
-.compare-cards-row { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--clr-border); background: var(--clr-card); }
-.compare-card { display: flex; flex-direction: column; }
-.compare-card-img { height: 500px; overflow: hidden; position: relative; }
-.compare-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.5s ease; }
-.compare-card:hover .compare-card-img img { transform: scale(1.05); }
-.compare-card-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%); }
-.compare-card-name { position: absolute; bottom: 12px; left: 12px; right: 12px; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 1px; color: #fff; line-height: 1.1; }
-.compare-card-brand { position: absolute; top: 12px; left: 12px; }
-.compare-vs-col { display: flex; flex-direction: column; background: #0a0a0a; align-items: center; justify-content: center; border-left: 1px solid var(--clr-border); border-right: 1px solid var(--clr-border); }
-.compare-vs-center { font-family: var(--font-display); font-size: 1.4rem; color: var(--clr-red); letter-spacing: 2px; writing-mode: vertical-rl; text-orientation: mixed; }
-.compare-rows { flex: 1; }
-.compare-row { display: flex; align-items: stretch; border-top: 1px solid var(--clr-border); }
-.compare-row-label { width: 60px; flex-shrink: 0; background: #0a0a0a; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--clr-muted); text-align: center; padding: 4px; line-height: 1.3; border-left: 1px solid var(--clr-border); border-right: 1px solid var(--clr-border); }
-.compare-cell { flex: 1; padding: 10px 14px; display: flex; align-items: center; font-size: 0.88rem; font-weight: 600; transition: background 0.3s, color 0.3s; }
-.compare-cell.left { justify-content: flex-end; text-align: right; }
-.compare-cell.right { justify-content: flex-start; text-align: left; }
-.compare-cell.winner { background: rgba(201,168,76,0.12); color: var(--clr-gold-lt); }
-.compare-cell.winner::after { content: ' ✓'; font-size: 0.7rem; color: var(--clr-gold); margin-left: 4px; }
-.compare-cell.left.winner::after { content: ''; }
-.compare-cell.left.winner::before { content: '✓ '; font-size: 0.7rem; color: var(--clr-gold); margin-right: 4px; }
 
-/* Floating compare dock */
-#compare-dock {
-  position: fixed;
-  bottom: calc(var(--player-h) + 12px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: #111;
-  border: 1px solid var(--clr-gold);
-  border-radius: 50px;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  z-index: 4999;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 20px rgba(201,168,76,0.1);
-  transition: opacity 0.3s, transform 0.3s;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--clr-gold);
-  white-space: nowrap;
-}
+/* ── COMPARE DOCK ───────────────────────────────────────────── */
+#compare-dock { position: fixed; bottom: calc(var(--player-h) + 12px); left: 50%; transform: translateX(-50%); background: #111; border: 1px solid var(--clr-gold); border-radius: 50px; padding: 10px 20px; display: flex; align-items: center; gap: 12px; z-index: 4999; box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 20px rgba(201,168,76,0.1); transition: opacity 0.3s, transform 0.3s; font-size: 0.8rem; font-weight: 700; color: var(--clr-gold); white-space: nowrap; }
 #compare-dock.hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(20px); }
 .dock-slot { display: flex; align-items: center; gap: 6px; }
 .dock-slot img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--clr-gold); }
@@ -583,7 +440,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @keyframes logoPulse { 0%, 100% { -webkit-text-stroke-color: var(--clr-red); } 50% { -webkit-text-stroke-color: #ff3333; } }
 @keyframes scrollPulse { 0% { opacity: 0; transform: scaleY(0); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes pulseGold { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); } 50% { box-shadow: 0 0 0 6px rgba(201,168,76,0.2); } }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────── */
 @media (max-width: 900px) {
@@ -592,8 +448,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .compare-select-row { grid-template-columns: 1fr; gap: 12px; }
   .compare-vs-badge { flex-direction: row; }
   .vs-line { width: 40px; height: 2px; background: linear-gradient(to right, transparent, var(--clr-red), transparent); }
-  .compare-cards-row { grid-template-columns: 1fr; }
-  .compare-vs-col { display: none; }
   #music-player .player-info { flex: 0 0 120px; }
   #music-player .player-volume-wrap { display: none; }
   .profile-stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -613,13 +467,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 480px) {
   .superstars-grid { grid-template-columns: 1fr; }
   .profile-stats-grid { grid-template-columns: 1fr 1fr; }
-  .compare-row { flex-direction: column; }
 }
   </style>
 </head>
 <body>
 
-<!-- ========== AUTH MODAL ========== -->
+<!-- AUTH MODAL -->
 <div id="auth-modal">
   <div class="auth-box">
     <div class="auth-logo">WWE</div>
@@ -644,7 +497,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </div>
 
-<!-- ========== STICKY NAV ========== -->
+<!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
     <a class="nav-logo" href="#home">
@@ -668,35 +521,17 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </nav>
 
-<!-- ========== HERO ========== -->
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="video-wrapper">
-  <!-- Fallback background shown if video fails to load -->
-  <div class="hero-bg-fallback"></div>
-
-  <!-- Background video — autoplay, muted (required for autoplay), loops forever -->
-  <video
-    autoplay
-    muted
-    loop
-    playsinline
-    id="heroVideo"
-    preload="auto"
-    style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;object-fit:cover;filter:brightness(0.55) contrast(1.1) saturate(1.1);"
-  >
-    <source
-      src="WWE/YTDown.com_YouTube_Then-Now-Forever-Together-Watch-WWE-s-ne_Media_3fzP4sdJBJ4_002_720p.mp4"
-      type="video/mp4"
-    />
-    <!-- If browser can't play video, the fallback div above stays visible -->
-  </video>
-
-  <!-- Dark gradient overlay so hero text is readable over the video -->
-  <div class="video-overlay"></div>
-
-  <!-- Cinematic scanlines texture -->
-  <div class="scanlines"></div>
-</div>
+    <div class="hero-bg-fallback"></div>
+    <video autoplay muted loop playsinline id="heroVideo" preload="auto"
+      style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;object-fit:cover;filter:brightness(0.55) contrast(1.1) saturate(1.1);">
+      <source src="wwe_/YTDown.com_YouTube_Then-Now-Forever-Together-Watch-WWE-s-ne_Media_3fzP4sdJBJ4_002_720p.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+    <div class="scanlines"></div>
+  </div>
   <div class="hero-content">
     <p class="hero-eyebrow">Then • Now • Forever</p>
     <h1 class="hero-title">
@@ -711,7 +546,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </section>
 
-<!-- ========== SUPERSTARS ========== -->
+<!-- SUPERSTARS -->
 <section class="section superstars-section" id="superstars">
   <div class="container">
     <div class="section-header reveal">
@@ -736,7 +571,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </section>
 
-<!-- ========== COMPARISON SECTION ========== -->
+<!-- COMPARISON -->
 <section class="section" id="comparison">
   <div class="container">
     <div class="section-header reveal">
@@ -747,9 +582,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     <div class="compare-select-row reveal">
       <div class="compare-select-wrap">
         <p class="compare-select-label">Fighter 1</p>
-        <select class="compare-select" id="compare-select-1">
-          <option value="">— Select Superstar —</option>
-        </select>
+        <select class="compare-select" id="compare-select-1"><option value="">— Select Superstar —</option></select>
       </div>
       <div class="compare-vs-badge">
         <div class="vs-line"></div>
@@ -758,16 +591,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
       </div>
       <div class="compare-select-wrap">
         <p class="compare-select-label">Fighter 2</p>
-        <select class="compare-select" id="compare-select-2">
-          <option value="">— Select Superstar —</option>
-        </select>
+        <select class="compare-select" id="compare-select-2"><option value="">— Select Superstar —</option></select>
       </div>
     </div>
     <div id="compare-result"></div>
   </div>
 </section>
 
-<!-- ========== EVENTS ========== -->
+<!-- EVENTS -->
 <section class="section" id="events" style="background:var(--clr-surface);">
   <div class="container">
     <div class="section-header reveal">
@@ -779,7 +610,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </section>
 
-<!-- ========== CHAMPIONSHIPS ========== -->
+<!-- CHAMPIONSHIPS -->
 <section class="section champ-section" id="championships">
   <div class="container">
     <div class="section-header reveal">
@@ -791,7 +622,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </section>
 
-<!-- ========== FAVOURITES ========== -->
+<!-- FAVOURITES -->
 <section class="section superstars-section" id="favourites" style="background:var(--clr-surface);">
   <div class="container">
     <div class="section-header">
@@ -803,7 +634,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </section>
 
-<!-- ========== ABOUT ========== -->
+<!-- ABOUT -->
 <section class="section about-section" id="about">
   <div class="container">
     <div class="about-layout reveal">
@@ -829,7 +660,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </section>
 
-<!-- ========== FOOTER ========== -->
+<!-- FOOTER -->
 <footer class="footer">
   <div class="container">
     <div class="footer-top">
@@ -853,14 +684,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </footer>
 
-<!-- ========== SUPERSTAR PROFILE MODAL ========== -->
+<!-- PROFILE MODAL -->
 <div id="profile-modal" role="dialog" aria-modal="true">
   <div class="profile-box">
     <button class="profile-close" id="profile-close" aria-label="Close">✕</button>
     <div class="profile-hero" id="profile-hero">
       <div class="profile-brand-strip" id="profile-brand-strip"></div>
       <img id="profile-img" src="" alt="" />
-      <div class="profile-card-img-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,var(--clr-card) 100%);"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,var(--clr-card) 100%);"></div>
       <div class="profile-badge-row">
         <span class="brand-badge" id="profile-brand-badge"></span>
         <span class="division-badge hidden" id="profile-division-badge">♀ Women's</span>
@@ -887,7 +718,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </div>
 
-<!-- ========== COMPARE DOCK (floating) ========== -->
+<!-- COMPARE DOCK -->
 <div id="compare-dock" class="hidden">
   <div class="dock-slot" id="dock-slot-1"><span class="dock-empty">Pick Fighter 1</span></div>
   <span class="dock-separator">VS</span>
@@ -896,7 +727,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   <button id="dock-clear-btn">✕ Clear</button>
 </div>
 
-<!-- ========== FULL MUSIC PLAYER BAR ========== -->
+<!-- MUSIC PLAYER -->
 <div id="music-player">
   <div class="player-thumb">
     <img id="player-thumb-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect fill='%23222' width='52' height='52'/%3E%3Ctext fill='%23444' font-size='28' text-anchor='middle' x='26' y='36'%3E🎵%3C/text%3E%3C/svg%3E" alt="Now playing" />
@@ -926,15 +757,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   </div>
 </div>
 
-<!-- ========== BACK TO TOP ========== -->
+<!-- BACK TO TOP -->
 <button id="backToTop" title="Back to top">↑ Top</button>
 
 <script>
 'use strict';
 
-/* ═════════════════════════════════════════════════════════════
-   AUTH
-   ═════════════════════════════════════════════════════════════ */
+/* AUTH */
 var Auth = {
   getUsers: function() { return JSON.parse(localStorage.getItem('wwe_users') || '[]'); },
   saveUsers: function(u) { localStorage.setItem('wwe_users', JSON.stringify(u)); },
@@ -963,10 +792,8 @@ var Auth = {
   logout: function() {
     localStorage.removeItem('wwe_current_user');
     document.getElementById('auth-modal').style.display = 'flex';
-    var bar = document.getElementById('user-bar');
-    if (bar) bar.remove();
-    var navbar = document.getElementById('navbar');
-    if (navbar) navbar.style.top = '0';
+    var bar = document.getElementById('user-bar'); if (bar) bar.remove();
+    var navbar = document.getElementById('navbar'); if (navbar) navbar.style.top = '0';
   },
   getFavorites: function() { var u = this.getCurrentUser(); return u ? (u.favorites || []) : []; },
   toggleFavorite: function(id) {
@@ -1023,103 +850,84 @@ function scrollToFavs() { document.getElementById('favourites').scrollIntoView({
 function updateFavCount() { var el = document.getElementById('fav-num'); if (el) el.textContent = Auth.getFavorites().length; }
 (function() { if (Auth.isLoggedIn()) { document.getElementById('auth-modal').style.display = 'none'; injectUserBar(Auth.getCurrentUser()); } })();
 
-/* ═════════════════════════════════════════════════════════════
-   DATA
-   ═════════════════════════════════════════════════════════════ */
+/* DATA */
 const SUPERSTARS = [
-  { id:'roman-reigns', name:'Roman Reigns', nickname:'The Tribal Chief', brand:'SmackDown', finisher:'Spear / Superman Punch', height:'6\'3"', weight:'265 lbs', championships:18, champsLabel:'18× Champion', isChampion:true, debut:2012, hometown:'Pensacola, FL', image:'WWE/Roman_Reigns.jpg', music:'WWE/roman_reigns_theme_ful.mp3', musicLabel:'Head of the Table' },
-  { id:'john-cena', name:'John Cena', nickname:'The Champ', brand:'Legend', finisher:'Attitude Adjustment (AA)', height:'6\'1"', weight:'251 lbs', championships:16, champsLabel:'16× World Champion', isChampion:false, debut:2002, hometown:'West Newbury, MA', image:'WWE/John_Cena.jpg', music:'WWE/john_cena_theme_song.mp3', musicLabel:'The Time Is Now' },
-  { id:'the-rock', name:'The Rock', nickname:"The People's Champion", brand:'Legend', finisher:"Rock Bottom / People's Elbow", height:'6\'5"', weight:'260 lbs', championships:10, champsLabel:'10× World Champion', isChampion:false, debut:1996, hometown:'Miami, FL', image:'WWE/The_Rock.jpg', music:'WWE/The-Rock-Electrifying.mp3', musicLabel:"Do You Smell What The Rock Is Cookin'" },
-  { id:'brock-lesnar', name:'Brock Lesnar', nickname:'The Beast Incarnate', brand:'Legend', finisher:'F-5 / Kimura Lock', height:'6\'3"', weight:'286 lbs', championships:10, champsLabel:'10× World Champion', isChampion:false, debut:2002, hometown:'Minneapolis, MN', image:'WWE/Brock_Lesnar.jpg', music:'WWE/brock_lesnar.mp3', musicLabel:'Next Big Thing' },
-  { id:'seth-rollins', name:'Seth Rollins', nickname:'The Visionary', brand:'RAW', finisher:'Stomp / Pedigree', height:'6\'1"', weight:'217 lbs', championships:14, champsLabel:'14× Champion', isChampion:true, debut:2012, hometown:'Davenport, IA', image:'WWE/Seth_Rollins.jpg', music:'WWE/seth_freaking_rollins.mp3', musicLabel:'The Second Coming' },
-  { id:'randy-orton', name:'Randy Orton', nickname:'The Viper / The Legend Killer', brand:'SmackDown', finisher:'RKO / Punt Kick', height:'6\'5"', weight:'250 lbs', championships:14, champsLabel:'14× World Champion', isChampion:false, debut:2002, hometown:'St. Louis, MO', image:'WWE/Randy_Orton.jpg', music:'WWE/randy_orton.mp3', musicLabel:'Voices' },
-  { id:'undertaker', name:'The Undertaker', nickname:'The Deadman / The Phenom', brand:'Legend', finisher:'Tombstone Piledriver / Chokeslam', height:'6\'10"', weight:'309 lbs', championships:7, champsLabel:'7× World Champion', isChampion:false, debut:1990, hometown:'Death Valley, CA', image:'WWE/Undertaker.jpg', music:'WWE/undertaker_theme_short.mp3', musicLabel:'Rest In Peace' },
-  { id:'cm-punk', name:'CM Punk', nickname:'The Best in the World', brand:'RAW', finisher:'GTS (Go To Sleep) / Anaconda Vise', height:'6\'2"', weight:'218 lbs', championships:5, champsLabel:'5× World Champion', isChampion:false, debut:2005, hometown:'Chicago, IL', image:'WWE/CMPunk.jpg', music:'WWE/cm_punk_tna_theme.mp3', musicLabel:'Cult of Personality' },
-  { id:'drew-mcintyre', name:'Drew McIntyre', nickname:'The Scottish Warrior', brand:'RAW', finisher:'Claymore Kick', height:'6\'5"', weight:'265 lbs', championships:3, champsLabel:'3× WWE Champion', isChampion:false, debut:2009, hometown:'Ayr, Scotland', image:'WWE/Drew_McIntyre.jpg', music:'WWE/drew_mcintyre_theme.mp3', musicLabel:'Gallantry (Defining Moment)' },
-  { id:'jey-uso', name:'Jey Uso', nickname:'Main Event Jey', brand:'RAW', finisher:'Uso Splash / Spear', height:'6\'2"', weight:'228 lbs', championships:8, champsLabel:'8× Tag Team Champion', isChampion:false, debut:2010, hometown:'San Francisco, CA', image:'WWE/Jey_Uso.jpg', music:'WWE/main_event_jey_uso.mp3', musicLabel:'Yeet! (Main Event)' },
-  { id:'gunther', name:'Gunther', nickname:'The Ring General', brand:'SmackDown', finisher:'Powerbomb / Sleeper Hold', height:'6\'4"', weight:'258 lbs', championships:3, champsLabel:'3× Champion incl. IC record', isChampion:true, debut:2021, hometown:'Vienna, Austria', image:'WWE/Gunther.jpg', music:'WWE/wwe_gunther.mp3', musicLabel:'Ring General' },
-  { id:'la-knight', name:'LA Knight', nickname:'The Megastar', brand:'SmackDown', finisher:'BFT (Blunt Force Trauma)', height:'6\'1"', weight:'243 lbs', championships:2, champsLabel:'2× US Champion', isChampion:false, debut:2021, hometown:'Mount Sinai, NY', image:'WWE/LA_Knight.jpg', music:'WWE/la_knight.mp3', musicLabel:'YEAH! (Let Me Talk To Ya)' },
-  { id:'aj-styles', name:'AJ Styles', nickname:'The Phenomenal One', brand:'SmackDown', finisher:'Styles Clash / Phenomenal Forearm', height:'5\'11"', weight:'218 lbs', championships:6, champsLabel:'6× World Champion', isChampion:false, debut:2016, hometown:'Gainesville, GA', image:'WWE/AJ_Styles.jpg', music:'WWE/aj_styles.mp3', musicLabel:'Phenomenal' },
-  { id:'kevin-owens', name:'Kevin Owens', nickname:'The Prize Fighter', brand:'RAW', finisher:'Pop-up Powerbomb / Stunner', height:'6\'0"', weight:'266 lbs', championships:4, champsLabel:'4× Champion', isChampion:false, debut:2015, hometown:'Marieville, Quebec', image:'WWE/Kevin_Owens.jpg', music:'WWE/kevin_owens.mp3', musicLabel:'Fight (Owens Fight)' },
-  { id:'shinsuke-nakamura', name:'Shinsuke Nakamura', nickname:'The King of Strong Style', brand:'SmackDown', finisher:'Kinshasa (Knee Strike)', height:'6\'2"', weight:'229 lbs', championships:4, champsLabel:'4× Champion', isChampion:false, debut:2016, hometown:'Kyoto, Japan', image:'WWE/Shinsuke_Nakamura.jpg', music:'WWE/shinsuke_nakamura.mp3', musicLabel:'Rising Sun' },
-  { id:'finn-balor', name:'Finn Bálor', nickname:'The Prince / The Demon', brand:'RAW', finisher:'Coup de Grâce / 1916', height:'5\'11"', weight:'190 lbs', championships:5, champsLabel:'5× Champion', isChampion:false, debut:2014, hometown:'Bray, County Wicklow, Ireland', image:'WWE/Finn_Balor.jpg', music:'WWE/finn_balor.mp3', musicLabel:'Catch Your Breath' },
-  { id:'oba-femi', name:'Oba Femi', nickname:'The Predator', brand:'RAW', finisher:'Fall From Grace', height:'6\'5"', weight:'260 lbs', championships:2, champsLabel:'2× NXT Champion', isChampion:true, debut:2023, hometown:'Lagos, Nigeria', image:'WWE/Oba_Femi.jpg', music:'WWE/oba_femi_nxt.mp3', musicLabel:'The Predator Theme' },
-  { id:'dean-ambrose', name:'Dean Ambrose', nickname:'The Lunatic Fringe / Jon Moxley', brand:'Legend', finisher:'Dirty Deeds / Paradigm Shift', height:'6\'4"', weight:'225 lbs', championships:5, champsLabel:'5× World Champion', isChampion:false, debut:2012, hometown:'Cincinnati, OH', image:'WWE/Dean_Ambrose.jpg', music:'WWE/dean_ambrose_theme.mp3', musicLabel:'Retaliation (Unstable)' },
-  { id:'great-khali', name:'The Great Khali', nickname:'The Punjabi Giant', brand:'Legend', finisher:'Khali Vise Grip / Punjabi Plunge', height:'7\'1"', weight:'347 lbs', championships:1, champsLabel:'1× World Heavyweight Champion', isChampion:false, debut:2006, hometown:'Dhirana, Punjab, India', image:'WWE/The_Great_Khali.jpg', music:'WWE/wwe_the_great_khali.mp3', musicLabel:'Punjabi Warrior' },
-  { id:'triple-h', name:'Triple H', nickname:'The Game / The King of Kings', brand:'Legend', finisher:'Pedigree / Sledgehammer', height:'6\'4"', weight:'255 lbs', championships:14, champsLabel:'14× World Champion', isChampion:false, debut:1995, hometown:'Greenwich, CT', image:'WWE/TripleH.jpg', music:'WWE/triple_h.mp3', musicLabel:'The Game (Motorhead)' },
-  { id:'rhea-ripley', name:'Rhea Ripley', nickname:'Mami / The Eradicator', brand:'RAW', finisher:'Riptide / Prism Trap', height:'5\'7"', weight:'154 lbs', championships:6, champsLabel:'6× Women\'s Champion', isChampion:true, debut:2018, hometown:'Adelaide, Australia', image:'WWE/Rhea_Ripley.jpg', music:'WWE/rhea_ripley_theme.mp3', musicLabel:'Brutality', division:'Women' },
-  { id:'bianca-belair', name:'Bianca Belair', nickname:'The EST of WWE', brand:'RAW', finisher:'KOD (Kiss of Death)', height:'5\'7"', weight:'145 lbs', championships:4, champsLabel:'4× Women\'s Champion', isChampion:false, debut:2016, hometown:'Knoxville, TN', image:'WWE/Bianca_Belair.jpg', music:'WWE/bianca_belair.mp3', musicLabel:'EST', division:'Women' },
-  { id:'becky-lynch', name:'Becky Lynch', nickname:'The Man', brand:'Legend', finisher:'Dis-arm-her (Armbar)', height:'5\'6"', weight:'135 lbs', championships:6, champsLabel:'6× Women\'s Champion', isChampion:false, debut:2006, hometown:'Dublin, Ireland', image:'WWE/Becky_Lynch.jpg', music:'WWE/wwe_becky_lynch.mp3', musicLabel:'Celtic Invasion (The Man)', division:'Women' },
-  { id:'charlotte-flair', name:'Charlotte Flair', nickname:'The Queen', brand:'SmackDown', finisher:'Figure Eight / Natural Selection', height:'5\'10"', weight:'157 lbs', championships:14, champsLabel:'14× Women\'s Champion', isChampion:false, debut:2013, hometown:'Charlotte, NC', image:'WWE/Charlotte_Flair.jpg', music:'WWE/charlotte_flair_new.mp3', musicLabel:'Recognition', division:'Women' },
-  { id:'jade-cargill', name:'Jade Cargill', nickname:'That B!TCH', brand:'SmackDown', finisher:'Jaded (TKO / Sliced Bread)', height:'5\'8"', weight:'165 lbs', championships:3, champsLabel:'3× Champion', isChampion:false, debut:2023, hometown:'Beaufort, SC', image:'WWE/Jade_Cargill.jpg', music:'WWE/jade_cargill_wwe_theme.mp3', musicLabel:'The Storm', division:'Women' },
-  { id:'iyo-sky', name:'Iyo Sky', nickname:'The Genius of the Sky', brand:'SmackDown', finisher:'Over the Moonsault', height:'5\'1"', weight:'110 lbs', championships:2, champsLabel:'2× Women\'s Champion', isChampion:false, debut:2022, hometown:'Tatebayashi, Japan', image:'WWE/Iyo_Sky.jpg', music:'WWE/iyo_sky_theme_wwe.mp3', musicLabel:'Sky Blue', division:'Women' },
-  { id:'bayley', name:'Bayley', nickname:'The Role Model', brand:'SmackDown', finisher:'Rose Plant / Bayley-to-Belly', height:'5\'6"', weight:'137 lbs', championships:8, champsLabel:'8× Women\'s Champion', isChampion:false, debut:2014, hometown:'San Jose, CA', image:'WWE/Bayley.jpg', music:'WWE/bayley.mp3', musicLabel:'Role Model', division:'Women' },
-  { id:'liv-morgan', name:'Liv Morgan', nickname:'The Miracle Kid', brand:'SmackDown', finisher:'ObLIVion (Cutter)', height:'5\'4"', weight:'119 lbs', championships:3, champsLabel:'3× Women\'s Champion', isChampion:false, debut:2014, hometown:'Elmwood Park, NJ', image:'WWE/Liv_Morgan.jpg', music:'WWE/liv_morgan_theme.mp3', musicLabel:'Liv It Up', division:'Women' },
+  { id:'roman-reigns', name:'Roman Reigns', nickname:'The Tribal Chief', brand:'SmackDown', finisher:'Spear / Superman Punch', height:'6\'3"', weight:'265 lbs', championships:18, champsLabel:'18× Champion', isChampion:true, debut:2012, hometown:'Pensacola, FL', image:'wwe_/Roman_Reigns.jpg', music:'wwe_/roman_reigns_theme_ful.mp3', musicLabel:'Head of the Table' },
+  { id:'john-cena', name:'John Cena', nickname:'The Champ', brand:'Legend', finisher:'Attitude Adjustment (AA)', height:'6\'1"', weight:'251 lbs', championships:16, champsLabel:'16× World Champion', isChampion:false, debut:2002, hometown:'West Newbury, MA', image:'wwe_/John_Cena.jpg', music:'wwe_/john_cena_theme_song.mp3', musicLabel:'The Time Is Now' },
+  { id:'the-rock', name:'The Rock', nickname:"The People's Champion", brand:'Legend', finisher:"Rock Bottom / People's Elbow", height:'6\'5"', weight:'260 lbs', championships:10, champsLabel:'10× World Champion', isChampion:false, debut:1996, hometown:'Miami, FL', image:'wwe_/The_Rock.jpg', music:'wwe_/The-Rock-Electrifying.mp3', musicLabel:"Do You Smell What The Rock Is Cookin'" },
+  { id:'brock-lesnar', name:'Brock Lesnar', nickname:'The Beast Incarnate', brand:'Legend', finisher:'F-5 / Kimura Lock', height:'6\'3"', weight:'286 lbs', championships:10, champsLabel:'10× World Champion', isChampion:false, debut:2002, hometown:'Minneapolis, MN', image:'wwe_/Brock_Lesnar.jpg', music:'wwe_/brock_lesnar.mp3', musicLabel:'Next Big Thing' },
+  { id:'seth-rollins', name:'Seth Rollins', nickname:'The Visionary', brand:'RAW', finisher:'Stomp / Pedigree', height:'6\'1"', weight:'217 lbs', championships:14, champsLabel:'14× Champion', isChampion:true, debut:2012, hometown:'Davenport, IA', image:'wwe_/Seth_Rollins.jpg', music:'wwe_/seth_freaking_rollins.mp3', musicLabel:'The Second Coming' },
+  { id:'randy-orton', name:'Randy Orton', nickname:'The Viper / The Legend Killer', brand:'SmackDown', finisher:'RKO / Punt Kick', height:'6\'5"', weight:'250 lbs', championships:14, champsLabel:'14× World Champion', isChampion:false, debut:2002, hometown:'St. Louis, MO', image:'wwe_/Randy_Orton.jpg', music:'wwe_/randy_orton.mp3', musicLabel:'Voices' },
+  { id:'undertaker', name:'The Undertaker', nickname:'The Deadman / The Phenom', brand:'Legend', finisher:'Tombstone Piledriver / Chokeslam', height:'6\'10"', weight:'309 lbs', championships:7, champsLabel:'7× World Champion', isChampion:false, debut:1990, hometown:'Death Valley, CA', image:'wwe_/Undertaker.jpg', music:'wwe_/undertaker_theme_short.mp3', musicLabel:'Rest In Peace' },
+  { id:'cm-punk', name:'CM Punk', nickname:'The Best in the World', brand:'RAW', finisher:'GTS (Go To Sleep) / Anaconda Vise', height:'6\'2"', weight:'218 lbs', championships:5, champsLabel:'5× World Champion', isChampion:false, debut:2005, hometown:'Chicago, IL', image:'wwe_/CMPunk.jpg', music:'wwe_/cm_punk_tna_theme.mp3', musicLabel:'Cult of Personality' },
+  { id:'drew-mcintyre', name:'Drew McIntyre', nickname:'The Scottish Warrior', brand:'RAW', finisher:'Claymore Kick', height:'6\'5"', weight:'265 lbs', championships:3, champsLabel:'3× WWE Champion', isChampion:false, debut:2009, hometown:'Ayr, Scotland', image:'wwe_/Drew_McIntyre.jpg', music:'wwe_/drew_mcintyre_theme.mp3', musicLabel:'Gallantry (Defining Moment)' },
+  { id:'jey-uso', name:'Jey Uso', nickname:'Main Event Jey', brand:'RAW', finisher:'Uso Splash / Spear', height:'6\'2"', weight:'228 lbs', championships:8, champsLabel:'8× Tag Team Champion', isChampion:false, debut:2010, hometown:'San Francisco, CA', image:'wwe_/Jey_Uso.jpg', music:'wwe_/main_event_jey_uso.mp3', musicLabel:'Yeet! (Main Event)' },
+  { id:'gunther', name:'Gunther', nickname:'The Ring General', brand:'SmackDown', finisher:'Powerbomb / Sleeper Hold', height:'6\'4"', weight:'258 lbs', championships:3, champsLabel:'3× Champion incl. IC record', isChampion:true, debut:2021, hometown:'Vienna, Austria', image:'wwe_/Gunther.jpg', music:'wwe_/wwe_gunther.mp3', musicLabel:'Ring General' },
+  { id:'la-knight', name:'LA Knight', nickname:'The Megastar', brand:'SmackDown', finisher:'BFT (Blunt Force Trauma)', height:'6\'1"', weight:'243 lbs', championships:2, champsLabel:'2× US Champion', isChampion:false, debut:2021, hometown:'Mount Sinai, NY', image:'wwe_/LA_Knight.jpg', music:'wwe_/la_knight.mp3', musicLabel:'YEAH! (Let Me Talk To Ya)' },
+  { id:'aj-styles', name:'AJ Styles', nickname:'The Phenomenal One', brand:'SmackDown', finisher:'Styles Clash / Phenomenal Forearm', height:'5\'11"', weight:'218 lbs', championships:6, champsLabel:'6× World Champion', isChampion:false, debut:2016, hometown:'Gainesville, GA', image:'wwe_/AJ_Styles.jpg', music:'wwe_/aj_styles.mp3', musicLabel:'Phenomenal' },
+  { id:'kevin-owens', name:'Kevin Owens', nickname:'The Prize Fighter', brand:'RAW', finisher:'Pop-up Powerbomb / Stunner', height:'6\'0"', weight:'266 lbs', championships:4, champsLabel:'4× Champion', isChampion:false, debut:2015, hometown:'Marieville, Quebec', image:'wwe_/Kevin_Owens.jpg', music:'wwe_/kevin_owens.mp3', musicLabel:'Fight (Owens Fight)' },
+  { id:'shinsuke-nakamura', name:'Shinsuke Nakamura', nickname:'The King of Strong Style', brand:'SmackDown', finisher:'Kinshasa (Knee Strike)', height:'6\'2"', weight:'229 lbs', championships:4, champsLabel:'4× Champion', isChampion:false, debut:2016, hometown:'Kyoto, Japan', image:'wwe_/Shinsuke_Nakamura.jpg', music:'wwe_/shinsuke_nakamura.mp3', musicLabel:'Rising Sun' },
+  { id:'finn-balor', name:'Finn Bálor', nickname:'The Prince / The Demon', brand:'RAW', finisher:'Coup de Grâce / 1916', height:'5\'11"', weight:'190 lbs', championships:5, champsLabel:'5× Champion', isChampion:false, debut:2014, hometown:'Bray, County Wicklow, Ireland', image:'wwe_/Finn_Balor.jpg', music:'wwe_/finn_balor.mp3', musicLabel:'Catch Your Breath' },
+  { id:'oba-femi', name:'Oba Femi', nickname:'The Predator', brand:'RAW', finisher:'Fall From Grace', height:'6\'5"', weight:'260 lbs', championships:2, champsLabel:'2× NXT Champion', isChampion:true, debut:2023, hometown:'Lagos, Nigeria', image:'wwe_/Oba_Femi.jpg', music:'wwe_/oba_femi_nxt.mp3', musicLabel:'The Predator Theme' },
+  { id:'dean-ambrose', name:'Dean Ambrose', nickname:'The Lunatic Fringe / Jon Moxley', brand:'Legend', finisher:'Dirty Deeds / Paradigm Shift', height:'6\'4"', weight:'225 lbs', championships:5, champsLabel:'5× World Champion', isChampion:false, debut:2012, hometown:'Cincinnati, OH', image:'wwe_/Dean_Ambrose.jpg', music:'wwe_/dean_ambrose_theme.mp3', musicLabel:'Retaliation (Unstable)' },
+  { id:'great-khali', name:'The Great Khali', nickname:'The Punjabi Giant', brand:'Legend', finisher:'Khali Vise Grip / Punjabi Plunge', height:'7\'1"', weight:'347 lbs', championships:1, champsLabel:'1× World Heavyweight Champion', isChampion:false, debut:2006, hometown:'Dhirana, Punjab, India', image:'wwe_/The_Great_Khali.jpg', music:'wwe_/wwe_the_great_khali.mp3', musicLabel:'Punjabi Warrior' },
+  { id:'triple-h', name:'Triple H', nickname:'The Game / The King of Kings', brand:'Legend', finisher:'Pedigree / Sledgehammer', height:'6\'4"', weight:'255 lbs', championships:14, champsLabel:'14× World Champion', isChampion:false, debut:1995, hometown:'Greenwich, CT', image:'wwe_/TripleH.jpg', music:'wwe_/triple_h.mp3', musicLabel:'The Game (Motorhead)' },
+  { id:'rhea-ripley', name:'Rhea Ripley', nickname:'Mami / The Eradicator', brand:'RAW', finisher:'Riptide / Prism Trap', height:'5\'7"', weight:'154 lbs', championships:6, champsLabel:'6× Women\'s Champion', isChampion:true, debut:2018, hometown:'Adelaide, Australia', image:'wwe_/Rhea_Ripley.jpg', music:'wwe_/rhea_ripley_theme.mp3', musicLabel:'Brutality', division:'Women' },
+  { id:'bianca-belair', name:'Bianca Belair', nickname:'The EST of WWE', brand:'RAW', finisher:'KOD (Kiss of Death)', height:'5\'7"', weight:'145 lbs', championships:4, champsLabel:'4× Women\'s Champion', isChampion:false, debut:2016, hometown:'Knoxville, TN', image:'wwe_/Bianca_Belair.jpg', music:'wwe_/bianca_belair.mp3', musicLabel:'EST', division:'Women' },
+  { id:'becky-lynch', name:'Becky Lynch', nickname:'The Man', brand:'Legend', finisher:'Dis-arm-her (Armbar)', height:'5\'6"', weight:'135 lbs', championships:6, champsLabel:'6× Women\'s Champion', isChampion:false, debut:2006, hometown:'Dublin, Ireland', image:'wwe_/Becky_Lynch.jpg', music:'wwe_/wwe_becky_lynch.mp3', musicLabel:'Celtic Invasion (The Man)', division:'Women' },
+  { id:'charlotte-flair', name:'Charlotte Flair', nickname:'The Queen', brand:'SmackDown', finisher:'Figure Eight / Natural Selection', height:'5\'10"', weight:'157 lbs', championships:14, champsLabel:'14× Women\'s Champion', isChampion:false, debut:2013, hometown:'Charlotte, NC', image:'wwe_/Charlotte_Flair.jpg', music:'wwe_/charlotte_flair_new.mp3', musicLabel:'Recognition', division:'Women' },
+  { id:'jade-cargill', name:'Jade Cargill', nickname:'That B!TCH', brand:'SmackDown', finisher:'Jaded (TKO / Sliced Bread)', height:'5\'8"', weight:'165 lbs', championships:3, champsLabel:'3× Champion', isChampion:false, debut:2023, hometown:'Beaufort, SC', image:'wwe_/Jade_Cargill.jpg', music:'wwe_/jade_cargill_wwe_theme.mp3', musicLabel:'The Storm', division:'Women' },
+  { id:'iyo-sky', name:'Iyo Sky', nickname:'The Genius of the Sky', brand:'SmackDown', finisher:'Over the Moonsault', height:'5\'1"', weight:'110 lbs', championships:2, champsLabel:'2× Women\'s Champion', isChampion:false, debut:2022, hometown:'Tatebayashi, Japan', image:'wwe_/Iyo_Sky.jpg', music:'wwe_/iyo_sky_theme_wwe.mp3', musicLabel:'Sky Blue', division:'Women' },
+  { id:'bayley', name:'Bayley', nickname:'The Role Model', brand:'SmackDown', finisher:'Rose Plant / Bayley-to-Belly', height:'5\'6"', weight:'137 lbs', championships:8, champsLabel:'8× Women\'s Champion', isChampion:false, debut:2014, hometown:'San Jose, CA', image:'wwe_/Bayley.jpg', music:'wwe_/bayley.mp3', musicLabel:'Role Model', division:'Women' },
+  { id:'liv-morgan', name:'Liv Morgan', nickname:'The Miracle Kid', brand:'SmackDown', finisher:'ObLIVion (Cutter)', height:'5\'4"', weight:'119 lbs', championships:3, champsLabel:'3× Women\'s Champion', isChampion:false, debut:2014, hometown:'Elmwood Park, NJ', image:'wwe_/Liv_Morgan.jpg', music:'wwe_/liv_morgan_theme.mp3', musicLabel:'Liv It Up', division:'Women' },
 ];
 
 const CHAMPIONSHIPS = [
-  { id:'wwe-undisputed', image:'WWE/Undisputed_WWE_Championship.jpg', name:'Undisputed WWE Championship', desc:'The most prestigious title in WWE history, contested since 1963.', current:'Cody Rhodes', history:'50+ reigns across history' },
-  { id:'world-heavyweight', image:'WWE/World_Heavyweight_Championship.jpg', name:'World Heavyweight Championship', desc:"WWE's premier title on Monday Night RAW, revived in 2023.", current:'CM Punk', history:'40+ reigns' },
-  { id:'tag-team', image:'WWE/tag-belt.jpg', name:'WWE Tag Team Championships', desc:'Awarded to the best tag teams in WWE.', current:'Various Champions', history:'100+ title reigns' },
-  { id:'womens-title', image:'WWE/women-title.jpg', name:"Women's Championship", desc:"Elevated by legends like Charlotte Flair, Becky Lynch, and Rhea Ripley.", current:'Rhea Ripley', history:'30+ reigns since 2016' },
-  { id:'intercontinental', image:'WWE/WWE_Intercontinental_Championship.jpg', name:'Intercontinental Championship', desc:"The workhorse title of WWE since 1979.", current:'Sami Zayn', history:'100+ reigns' },
-  { id:'us-championship', image:'WWE/WWE_United_States_Championship.jpg', name:'United States Championship', desc:"A storied title honoring wrestling history across NWA and WWE.", current:'Logan Paul', history:'60+ reigns' },
-  { id:'nxt-championship', image:'WWE/NXT_Championship.jpg', name:'NXT Championship', desc:"The flagship title of WWE NXT.", current:'Oba Femi', history:'25+ reigns since 2012' },
-  { id:'womens-tag-team', image:'WWE/WWE_Womens_Tag_Team_Championship.jpg', name:"Women's Tag Team Championships", desc:"Introduced in 2019 celebrating the best partnerships.", current:'Jade Cargill & Bianca Belair', history:'20+ reigns since 2019' },
-  { id:'smackdown-womens', image:'WWE/SmackDown_Womens_Championship.jpg', name:"SmackDown Women's Championship", desc:"The premier women's title on Friday Night SmackDown.", current:'Tiffany Stratton', history:'25+ reigns since 2016' },
-  { id:'nxt-womens', image:'WWE/NXT_Womens_Championship.jpg', name:"NXT Women's Championship", desc:"Where stars like Asuka, Shayna Baszler, and Rhea Ripley made their mark.", current:'Roxanne Perez', history:'20+ reigns since 2014' },
-  { id:'speed-championship', image:'WWE/WWE_Speed_Championship.jpg', name:'WWE Speed Championship', desc:"A brand-new title exclusive to WWE Speed — fast-paced five-minute matches.", current:'Andrade', history:'Inaugural reign 2024' },
-  { id:'nxt-north-american', image:'WWE/WWE_United_States_Championship.jpg', name:'NXT North American Championship', desc:"Introduced in 2018 representing the best talent on the NXT brand.", current:'Trick Williams', history:'15+ reigns since 2018' },
+  { id:'wwe-undisputed', image:'wwe_/Undisputed_WWE_Championship.jpg', name:'Undisputed WWE Championship', desc:'The most prestigious title in WWE history, contested since 1963.', current:'Cody Rhodes', history:'50+ reigns across history' },
+  { id:'world-heavyweight', image:'wwe_/World_Heavyweight_Championship.jpg', name:'World Heavyweight Championship', desc:"WWE's premier title on Monday Night RAW, revived in 2023.", current:'CM Punk', history:'40+ reigns' },
+  { id:'tag-team', image:'wwe_/tag-belt.jpg', name:'WWE Tag Team Championships', desc:'Awarded to the best tag teams in WWE.', current:'Various Champions', history:'100+ title reigns' },
+  { id:'womens-title', image:'wwe_/women-title.jpg', name:"Women's Championship", desc:"Elevated by legends like Charlotte Flair, Becky Lynch, and Rhea Ripley.", current:'Rhea Ripley', history:'30+ reigns since 2016' },
+  { id:'intercontinental', image:'wwe_/WWE_Intercontinental_Championship.jpg', name:'Intercontinental Championship', desc:"The workhorse title of WWE since 1979.", current:'Sami Zayn', history:'100+ reigns' },
+  { id:'us-championship', image:'wwe_/WWE_United_States_Championship.jpg', name:'United States Championship', desc:"A storied title honoring wrestling history across NWA and WWE.", current:'Logan Paul', history:'60+ reigns' },
+  { id:'nxt-championship', image:'wwe_/NXT_Championship.jpg', name:'NXT Championship', desc:"The flagship title of WWE NXT.", current:'Oba Femi', history:'25+ reigns since 2012' },
+  { id:'womens-tag-team', image:'wwe_/WWE_Womens_Tag_Team_Championship.jpg', name:"Women's Tag Team Championships", desc:"Introduced in 2019 celebrating the best partnerships.", current:'Jade Cargill & Bianca Belair', history:'20+ reigns since 2019' },
+  { id:'smackdown-womens', image:'wwe_/SmackDown_Womens_Championship.jpg', name:"SmackDown Women's Championship", desc:"The premier women's title on Friday Night SmackDown.", current:'Tiffany Stratton', history:'25+ reigns since 2016' },
+  { id:'nxt-womens', image:'wwe_/NXT_Womens_Championship.jpg', name:"NXT Women's Championship", desc:"Where stars like Asuka, Shayna Baszler, and Rhea Ripley made their mark.", current:'Roxanne Perez', history:'20+ reigns since 2014' },
+  { id:'speed-championship', image:'wwe_/WWE_Speed_Championship.jpg', name:'WWE Speed Championship', desc:"A brand-new title exclusive to WWE Speed — fast-paced five-minute matches.", current:'Andrade', history:'Inaugural reign 2024' },
+  { id:'nxt-north-american', image:'wwe_/WWE_United_States_Championship.jpg', name:'NXT North American Championship', desc:"Introduced in 2018 representing the best talent on the NXT brand.", current:'Trick Williams', history:'15+ reigns since 2018' },
 ];
 
 const WWE_EVENTS = [
-  { id:'wrestlemania', name:'WrestleMania', subtitle:'The Grandest Stage of Them All', color:'#d4a017', logo:'WWE/wrestlemania_logo.png', date:'April 19–20, 2025', location:'Allegiant Stadium, Las Vegas, NV', mainEvent:'Cody Rhodes vs. Roman Reigns — Undisputed WWE Championship', music:'WWE/wrestlemania.mp3', musicLabel:'WrestleMania Theme', history:[{year:2024,winner:'Cody Rhodes def. Roman Reigns',location:'Philadelphia, PA'},{year:2023,winner:'Roman Reigns def. Cody Rhodes',location:'Hollywood, CA'},{year:2022,winner:'Roman Reigns def. Brock Lesnar',location:'Dallas, TX'}], desc:'The biggest event in sports entertainment history.' },
-  { id:'royal-rumble', name:'Royal Rumble', subtitle:'One Night. One Shot. One Road to WrestleMania.', color:'#0055b3', logo:'WWE/royal_rumble_logo.png', date:'February 1, 2025', location:'Lucas Oil Stadium, Indianapolis, IN', mainEvent:"Royal Rumble Match — WrestleMania Contracts on the Line", music:'WWE/royal_rumble_2016.mp3', musicLabel:'Royal Rumble Theme', history:[{year:2024,winner:"Cody Rhodes / Bayley",location:'St. Petersburg, FL'},{year:2023,winner:"Cody Rhodes / Rhea Ripley",location:'San Antonio, TX'},{year:2022,winner:"Brock Lesnar / Ronda Rousey",location:'St. Louis, MO'}], desc:'30 superstars enter — only ONE survives.' },
-  { id:'summerslam', name:'SummerSlam', subtitle:'The Biggest Party of the Summer', color:'#ff6600', logo:'WWE/summerslam_logo.png', date:'August 2, 2025', location:'Ford Field, Detroit, MI', mainEvent:'Gunther vs. Cody Rhodes — Undisputed WWE Championship', music:'WWE/events/summerslam_theme.mp3', musicLabel:'SummerSlam Theme', history:[{year:2024,winner:'CM Punk def. Drew McIntyre',location:'Cleveland, OH'},{year:2023,winner:'Roman Reigns def. Jey Uso',location:'Detroit, MI'},{year:2022,winner:'Roman Reigns def. Brock Lesnar',location:'Nashville, TN'}], desc:'The second biggest event of the WWE calendar.' },
-  { id:'survivor-series', name:'Survivor Series', subtitle:'RAW vs. SmackDown — Brand Warfare', color:'#cc0000', logo:'WWE/survivor_series_logo.png', date:'November 29, 2025', location:'Rogers Centre, Toronto, Canada', mainEvent:'Team RAW vs. Team SmackDown — 5-on-5 Survivor Series Match', music:'WWE/events/survivor_series_theme.mp3', musicLabel:'Survivor Series Theme', history:[{year:2023,winner:'CM Punk Returns — RAW wins WarGames',location:'Chicago, IL'},{year:2022,winner:'The Bloodline def. RAW in WarGames',location:'Boston, MA'},{year:2021,winner:'Team SmackDown def. Team RAW',location:'Brooklyn, NY'}], desc:'Every November RAW and SmackDown go to war.' },
-  { id:'money-in-the-bank', name:'Money in the Bank', subtitle:'Your Ticket to Championship Gold', color:'#00aa44', logo:'WWE/mitb_logo.png', date:'July 5, 2025', location:'Intuit Dome, Los Angeles, CA', mainEvent:"Money in the Bank Ladder Match (Men's & Women's)", music:'WWE/events/mitb_theme.mp3', musicLabel:'Money in the Bank Theme', history:[{year:2024,winner:"Andrade / Tiffany Stratton",location:'Toronto, Canada'},{year:2023,winner:"Damian Priest / IYO SKY",location:'London, England'},{year:2022,winner:"Theory / Lacey Evans",location:'Las Vegas, NV'}], desc:'Climb the ladder, grab the briefcase, cash in anytime.' },
-  { id:'elimination-chamber', name:'Elimination Chamber', subtitle:'Six Enter. One Survives.', color:'#6600cc', logo:'WWE/elimination_chamber_logo.png', date:'March 1, 2025', location:'Rogers Centre, Toronto, Canada', mainEvent:'Elimination Chamber Match — #1 Contender for WrestleMania', music:'WWE/events/elimination_chamber_theme.mp3', musicLabel:'Elimination Chamber Theme', history:[{year:2024,winner:"Cody Rhodes def. 5 others",location:'Perth, Australia'},{year:2023,winner:'Gunther retains IC Title in Chamber',location:'Montreal, Canada'},{year:2022,winner:'Brock Lesnar def. Big E + others',location:'Jeddah, Saudi Arabia'}], desc:'The last brutal stop before WrestleMania.' },
+  { id:'wrestlemania', name:'WrestleMania', subtitle:'The Grandest Stage of Them All', color:'#d4a017', logo:'wwe_/wrestlemania_logo.png', date:'April 19–20, 2025', location:'Allegiant Stadium, Las Vegas, NV', mainEvent:'Cody Rhodes vs. Roman Reigns — Undisputed WWE Championship', music:'wwe_/wrestlemania.mp3', musicLabel:'WrestleMania Theme', history:[{year:2024,winner:'Cody Rhodes def. Roman Reigns',location:'Philadelphia, PA'},{year:2023,winner:'Roman Reigns def. Cody Rhodes',location:'Hollywood, CA'},{year:2022,winner:'Roman Reigns def. Brock Lesnar',location:'Dallas, TX'}], desc:'The biggest event in sports entertainment history.' },
+  { id:'royal-rumble', name:'Royal Rumble', subtitle:'One Night. One Shot. One Road to WrestleMania.', color:'#0055b3', logo:'wwe_/royal_rumble_logo.png', date:'February 1, 2025', location:'Lucas Oil Stadium, Indianapolis, IN', mainEvent:"Royal Rumble Match — WrestleMania Contracts on the Line", music:'wwe_/royal_rumble_2016.mp3', musicLabel:'Royal Rumble Theme', history:[{year:2024,winner:"Cody Rhodes / Bayley",location:'St. Petersburg, FL'},{year:2023,winner:"Cody Rhodes / Rhea Ripley",location:'San Antonio, TX'},{year:2022,winner:"Brock Lesnar / Ronda Rousey",location:'St. Louis, MO'}], desc:'30 superstars enter — only ONE survives.' },
+  { id:'summerslam', name:'SummerSlam', subtitle:'The Biggest Party of the Summer', color:'#ff6600', logo:'wwe_/summerslam_logo.png', date:'August 2, 2025', location:'Ford Field, Detroit, MI', mainEvent:'Gunther vs. Cody Rhodes — Undisputed WWE Championship', music:'wwe_/summerslam_theme.mp3', musicLabel:'SummerSlam Theme', history:[{year:2024,winner:'CM Punk def. Drew McIntyre',location:'Cleveland, OH'},{year:2023,winner:'Roman Reigns def. Jey Uso',location:'Detroit, MI'},{year:2022,winner:'Roman Reigns def. Brock Lesnar',location:'Nashville, TN'}], desc:'The second biggest event of the WWE calendar.' },
+  { id:'survivor-series', name:'Survivor Series', subtitle:'RAW vs. SmackDown — Brand Warfare', color:'#cc0000', logo:'wwe_/survivor_series_logo.png', date:'November 29, 2025', location:'Rogers Centre, Toronto, Canada', mainEvent:'Team RAW vs. Team SmackDown — 5-on-5 Survivor Series Match', music:'wwe_/survivor_series_theme.mp3', musicLabel:'Survivor Series Theme', history:[{year:2023,winner:'CM Punk Returns — RAW wins WarGames',location:'Chicago, IL'},{year:2022,winner:'The Bloodline def. RAW in WarGames',location:'Boston, MA'},{year:2021,winner:'Team SmackDown def. Team RAW',location:'Brooklyn, NY'}], desc:'Every November RAW and SmackDown go to war.' },
+  { id:'money-in-the-bank', name:'Money in the Bank', subtitle:'Your Ticket to Championship Gold', color:'#00aa44', logo:'wwe_/mitb_logo.png', date:'July 5, 2025', location:'Intuit Dome, Los Angeles, CA', mainEvent:"Money in the Bank Ladder Match (Men's & Women's)", music:'wwe_/mitb_theme.mp3', musicLabel:'Money in the Bank Theme', history:[{year:2024,winner:"Andrade / Tiffany Stratton",location:'Toronto, Canada'},{year:2023,winner:"Damian Priest / IYO SKY",location:'London, England'},{year:2022,winner:"Theory / Lacey Evans",location:'Las Vegas, NV'}], desc:'Climb the ladder, grab the briefcase, cash in anytime.' },
+  { id:'elimination-chamber', name:'Elimination Chamber', subtitle:'Six Enter. One Survives.', color:'#6600cc', logo:'wwe_/elimination_chamber_logo.png', date:'March 1, 2025', location:'Rogers Centre, Toronto, Canada', mainEvent:'Elimination Chamber Match — #1 Contender for WrestleMania', music:'wwe_/elimination_chamber_theme.mp3', musicLabel:'Elimination Chamber Theme', history:[{year:2024,winner:"Cody Rhodes def. 5 others",location:'Perth, Australia'},{year:2023,winner:'Gunther retains IC Title in Chamber',location:'Montreal, Canada'},{year:2022,winner:'Brock Lesnar def. Big E + others',location:'Jeddah, Saudi Arabia'}], desc:'The last brutal stop before WrestleMania.' },
 ];
 
-/* ═════════════════════════════════════════════════════════════
-   MUSIC PLAYER ENGINE
-   ═════════════════════════════════════════════════════════════ */
+/* MUSIC PLAYER */
 var MusicPlayer = (function() {
   var audio = new Audio();
   var playlist = SUPERSTARS.map(function(s) { return { id: s.id, src: s.music, label: s.musicLabel, name: s.name, image: s.image }; });
-  var currentIdx = -1;
-  var isPlaying = false;
-  var isShuffle = false;
-  var isRepeat = false;
-  var shuffleOrder = [];
-
-  var playBtn   = document.getElementById('player-play-btn');
-  var prevBtn   = document.getElementById('player-prev-btn');
-  var nextBtn   = document.getElementById('player-next-btn');
-  var shuffleBtn= document.getElementById('player-shuffle-btn');
+  var currentIdx = -1, isPlaying = false, isShuffle = false, isRepeat = false, shuffleOrder = [];
+  var playBtn = document.getElementById('player-play-btn');
+  var prevBtn = document.getElementById('player-prev-btn');
+  var nextBtn = document.getElementById('player-next-btn');
+  var shuffleBtn = document.getElementById('player-shuffle-btn');
   var repeatBtn = document.getElementById('player-repeat-btn');
   var progressBar = document.getElementById('player-progress-bar');
-  var volumeBar   = document.getElementById('player-volume');
-  var timeCur     = document.getElementById('player-time-current');
-  var timeTotal   = document.getElementById('player-time-total');
-  var trackName   = document.getElementById('player-track-name');
-  var ssName      = document.getElementById('player-superstar-name');
-  var thumbImg    = document.getElementById('player-thumb-img');
-  var idleMsg     = document.getElementById('player-idle-msg');
-  var volIcon     = document.getElementById('vol-icon');
+  var volumeBar = document.getElementById('player-volume');
+  var timeCur = document.getElementById('player-time-current');
+  var timeTotal = document.getElementById('player-time-total');
+  var trackName = document.getElementById('player-track-name');
+  var ssName = document.getElementById('player-superstar-name');
+  var thumbImg = document.getElementById('player-thumb-img');
+  var idleMsg = document.getElementById('player-idle-msg');
+  var volIcon = document.getElementById('vol-icon');
 
-  function formatTime(s) {
-    if (isNaN(s) || !isFinite(s)) return '0:00';
-    var m = Math.floor(s / 60); var sec = Math.floor(s % 60);
-    return m + ':' + (sec < 10 ? '0' : '') + sec;
-  }
-  function buildShuffle() {
-    shuffleOrder = playlist.map(function(_, i) { return i; });
-    for (var i = shuffleOrder.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = shuffleOrder[i]; shuffleOrder[i] = shuffleOrder[j]; shuffleOrder[j] = tmp;
-    }
-  }
+  function formatTime(s) { if (isNaN(s) || !isFinite(s)) return '0:00'; var m = Math.floor(s / 60); var sec = Math.floor(s % 60); return m + ':' + (sec < 10 ? '0' : '') + sec; }
+  function buildShuffle() { shuffleOrder = playlist.map(function(_, i) { return i; }); for (var i = shuffleOrder.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = shuffleOrder[i]; shuffleOrder[i] = shuffleOrder[j]; shuffleOrder[j] = tmp; } }
   function updateUI() {
     if (currentIdx < 0) return;
     var track = playlist[currentIdx];
@@ -1128,59 +936,28 @@ var MusicPlayer = (function() {
     thumbImg.src = track.image;
     idleMsg.style.display = 'none';
     playBtn.textContent = isPlaying ? '⏸' : '▶';
-    // Highlight active music btn on cards
     document.querySelectorAll('.music-btn').forEach(function(btn) {
       var active = btn.dataset.id === track.id && isPlaying;
       btn.classList.toggle('playing', active);
       btn.querySelector('span').textContent = active ? 'Now Playing' : 'Entrance Music';
     });
-    // Highlight active profile music btn
     var pmb = document.getElementById('profile-music-btn');
-    if (pmb && pmb.dataset.id === track.id) {
-      pmb.classList.toggle('playing', isPlaying);
-      pmb.textContent = isPlaying ? '⏸ Pause Theme' : '🎵 Play Entrance Theme';
-    }
+    if (pmb && pmb.dataset.id === track.id) { pmb.classList.toggle('playing', isPlaying); pmb.textContent = isPlaying ? '⏸ Pause Theme' : '🎵 Play Entrance Theme'; }
   }
   function loadAndPlay(idx) {
-    currentIdx = idx;
-    var track = playlist[idx];
-    audio.src = track.src;
-    audio.volume = parseFloat(volumeBar.value);
+    currentIdx = idx; var track = playlist[idx];
+    audio.src = track.src; audio.volume = parseFloat(volumeBar.value);
     audio.play().then(function() { isPlaying = true; updateUI(); }).catch(function(e) { console.warn('Audio blocked:', e); });
   }
   function play(id) {
-    var idx = playlist.findIndex(function(t) { return t.id === id; });
-    if (idx < 0) return;
+    var idx = playlist.findIndex(function(t) { return t.id === id; }); if (idx < 0) return;
     if (idx === currentIdx && !audio.paused) { audio.pause(); isPlaying = false; updateUI(); return; }
     if (idx === currentIdx && audio.paused) { audio.play(); isPlaying = true; updateUI(); return; }
     loadAndPlay(idx);
   }
-  function toggle() {
-    if (currentIdx < 0) { loadAndPlay(0); return; }
-    if (audio.paused) { audio.play(); isPlaying = true; } else { audio.pause(); isPlaying = false; }
-    updateUI();
-  }
-  function next() {
-    if (isShuffle) {
-      if (!shuffleOrder.length) buildShuffle();
-      var pos = shuffleOrder.indexOf(currentIdx);
-      var nextPos = (pos + 1) % shuffleOrder.length;
-      loadAndPlay(shuffleOrder[nextPos]);
-    } else {
-      loadAndPlay((currentIdx + 1) % playlist.length);
-    }
-  }
-  function prev() {
-    if (audio.currentTime > 3) { audio.currentTime = 0; return; }
-    if (isShuffle) {
-      if (!shuffleOrder.length) buildShuffle();
-      var pos = shuffleOrder.indexOf(currentIdx);
-      var prevPos = (pos - 1 + shuffleOrder.length) % shuffleOrder.length;
-      loadAndPlay(shuffleOrder[prevPos]);
-    } else {
-      loadAndPlay((currentIdx - 1 + playlist.length) % playlist.length);
-    }
-  }
+  function toggle() { if (currentIdx < 0) { loadAndPlay(0); return; } if (audio.paused) { audio.play(); isPlaying = true; } else { audio.pause(); isPlaying = false; } updateUI(); }
+  function next() { if (isShuffle) { if (!shuffleOrder.length) buildShuffle(); var pos = shuffleOrder.indexOf(currentIdx); loadAndPlay(shuffleOrder[(pos + 1) % shuffleOrder.length]); } else { loadAndPlay((currentIdx + 1) % playlist.length); } }
+  function prev() { if (audio.currentTime > 3) { audio.currentTime = 0; return; } if (isShuffle) { if (!shuffleOrder.length) buildShuffle(); var pos = shuffleOrder.indexOf(currentIdx); loadAndPlay(shuffleOrder[(pos - 1 + shuffleOrder.length) % shuffleOrder.length]); } else { loadAndPlay((currentIdx - 1 + playlist.length) % playlist.length); } }
 
   audio.addEventListener('timeupdate', function() {
     if (!audio.duration) return;
@@ -1188,66 +965,33 @@ var MusicPlayer = (function() {
     progressBar.value = pct;
     timeCur.textContent = formatTime(audio.currentTime);
     timeTotal.textContent = formatTime(audio.duration);
-    // Progress bar fill color
     progressBar.style.background = 'linear-gradient(to right, var(--clr-gold) ' + pct + '%, #2a2a2a ' + pct + '%)';
   });
-  audio.addEventListener('ended', function() {
-    if (isRepeat) { audio.currentTime = 0; audio.play(); return; }
-    next();
-  });
-
+  audio.addEventListener('ended', function() { if (isRepeat) { audio.currentTime = 0; audio.play(); return; } next(); });
   playBtn.addEventListener('click', toggle);
   prevBtn.addEventListener('click', prev);
   nextBtn.addEventListener('click', next);
-  progressBar.addEventListener('input', function() {
-    if (audio.duration) audio.currentTime = (progressBar.value / 100) * audio.duration;
-  });
-  volumeBar.addEventListener('input', function() {
-    audio.volume = parseFloat(volumeBar.value);
-    volIcon.textContent = audio.volume === 0 ? '🔇' : audio.volume < 0.5 ? '🔉' : '🔊';
-  });
-  volIcon.addEventListener('click', function() {
-    audio.volume = audio.volume > 0 ? 0 : parseFloat(volumeBar.value) || 0.7;
-    volumeBar.value = audio.volume;
-    volIcon.textContent = audio.volume === 0 ? '🔇' : '🔊';
-  });
-  shuffleBtn.addEventListener('click', function() {
-    isShuffle = !isShuffle;
-    shuffleBtn.classList.toggle('active', isShuffle);
-    if (isShuffle) buildShuffle();
-  });
-  repeatBtn.addEventListener('click', function() {
-    isRepeat = !isRepeat;
-    repeatBtn.classList.toggle('active', isRepeat);
-  });
-
+  progressBar.addEventListener('input', function() { if (audio.duration) audio.currentTime = (progressBar.value / 100) * audio.duration; });
+  volumeBar.addEventListener('input', function() { audio.volume = parseFloat(volumeBar.value); volIcon.textContent = audio.volume === 0 ? '🔇' : audio.volume < 0.5 ? '🔉' : '🔊'; });
+  volIcon.addEventListener('click', function() { audio.volume = audio.volume > 0 ? 0 : parseFloat(volumeBar.value) || 0.7; volumeBar.value = audio.volume; volIcon.textContent = audio.volume === 0 ? '🔇' : '🔊'; });
+  shuffleBtn.addEventListener('click', function() { isShuffle = !isShuffle; shuffleBtn.classList.toggle('active', isShuffle); if (isShuffle) buildShuffle(); });
+  repeatBtn.addEventListener('click', function() { isRepeat = !isRepeat; repeatBtn.classList.toggle('active', isRepeat); });
   return { play: play, toggle: toggle, next: next, prev: prev };
 })();
 
-/* ═════════════════════════════════════════════════════════════
-   SUPERSTAR PROFILE MODAL
-   ═════════════════════════════════════════════════════════════ */
+/* PROFILE MODAL */
 var profileCurrentId = null;
-
 function openProfile(id) {
-  var s = SUPERSTARS.find(function(x) { return x.id === id; });
-  if (!s) return;
+  var s = SUPERSTARS.find(function(x) { return x.id === id; }); if (!s) return;
   profileCurrentId = id;
   document.getElementById('profile-img').src = s.image;
   document.getElementById('profile-img').alt = s.name;
   document.getElementById('profile-name').textContent = s.name;
   document.getElementById('profile-nickname').textContent = '"' + s.nickname + '"';
-  // Brand strip
-  var strip = document.getElementById('profile-brand-strip');
-  strip.className = 'profile-brand-strip ' + brandClass(s.brand);
-  // Badge
-  var badge = document.getElementById('profile-brand-badge');
-  badge.textContent = s.brand;
-  badge.className = 'brand-badge ' + brandClass(s.brand);
-  // Division & crown
+  var strip = document.getElementById('profile-brand-strip'); strip.className = 'profile-brand-strip ' + brandClass(s.brand);
+  var badge = document.getElementById('profile-brand-badge'); badge.textContent = s.brand; badge.className = 'brand-badge ' + brandClass(s.brand);
   document.getElementById('profile-division-badge').classList.toggle('hidden', s.division !== 'Women');
   document.getElementById('profile-crown').classList.toggle('hidden', !s.isChampion);
-  // Stats
   document.getElementById('pstat-height').textContent = s.height;
   document.getElementById('pstat-weight').textContent = s.weight;
   document.getElementById('pstat-debut').textContent = s.debut;
@@ -1255,256 +999,120 @@ function openProfile(id) {
   document.getElementById('pstat-champs').textContent = s.championships + '×';
   document.getElementById('pstat-brand').textContent = s.brand;
   document.getElementById('profile-finisher').textContent = s.finisher;
-  // Music btn
-  var pmb = document.getElementById('profile-music-btn');
-  pmb.dataset.id = s.id;
-  pmb.textContent = '🎵 Play Entrance Theme';
-  pmb.classList.remove('playing');
-
-  var modal = document.getElementById('profile-modal');
-  modal.classList.add('open');
+  var pmb = document.getElementById('profile-music-btn'); pmb.dataset.id = s.id; pmb.textContent = '🎵 Play Entrance Theme'; pmb.classList.remove('playing');
+  document.getElementById('profile-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
-
 document.getElementById('profile-close').addEventListener('click', closeProfile);
-document.getElementById('profile-modal').addEventListener('click', function(e) {
-  if (e.target === this) closeProfile();
-});
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeProfile();
-});
-function closeProfile() {
-  document.getElementById('profile-modal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.getElementById('profile-music-btn').addEventListener('click', function() {
-  if (profileCurrentId) MusicPlayer.play(profileCurrentId);
-});
+document.getElementById('profile-modal').addEventListener('click', function(e) { if (e.target === this) closeProfile(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeProfile(); });
+function closeProfile() { document.getElementById('profile-modal').classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('profile-music-btn').addEventListener('click', function() { if (profileCurrentId) MusicPlayer.play(profileCurrentId); });
 
-/* ═════════════════════════════════════════════════════════════
-   COMPARISON ENGINE
-   ═════════════════════════════════════════════════════════════ */
-var compareSlots = [null, null]; // IDs
-
+/* COMPARISON */
+var compareSlots = [null, null];
 function initCompareSelects() {
-  var s1 = document.getElementById('compare-select-1');
-  var s2 = document.getElementById('compare-select-2');
+  var s1 = document.getElementById('compare-select-1'); var s2 = document.getElementById('compare-select-2');
   SUPERSTARS.forEach(function(s) {
-    [s1, s2].forEach(function(sel) {
-      var opt = document.createElement('option');
-      opt.value = s.id; opt.textContent = s.name + ' (' + s.brand + ')';
-      sel.appendChild(opt);
-    });
+    [s1, s2].forEach(function(sel) { var opt = document.createElement('option'); opt.value = s.id; opt.textContent = s.name + ' (' + s.brand + ')'; sel.appendChild(opt); });
   });
   s1.addEventListener('change', function() { runCompare(s1.value, s2.value); });
   s2.addEventListener('change', function() { runCompare(s1.value, s2.value); });
 }
-
 function runCompare(id1, id2) {
   var result = document.getElementById('compare-result');
   if (!id1 || !id2 || id1 === id2) { result.classList.remove('visible'); return; }
-  var a = SUPERSTARS.find(function(s) { return s.id === id1; });
-  var b = SUPERSTARS.find(function(s) { return s.id === id2; });
-  if (!a || !b) return;
-
-  /* ── helpers ── */
-  function toInches(h) {
-    var m = h.match(/(\d+)'(\d+)/);
-    return m ? parseInt(m[1]) * 12 + parseInt(m[2]) : 0;
-  }
-  function toLbs(w) {
-    var m = w.match(/(\d+)/);
-    return m ? parseInt(m[1]) : 0;
-  }
-
-  /* ── stat rows: label, left value, right value, who wins ── */
+  var a = SUPERSTARS.find(function(s) { return s.id === id1; }); var b = SUPERSTARS.find(function(s) { return s.id === id2; }); if (!a || !b) return;
+  function toInches(h) { var m = h.match(/(\d+)'(\d+)/); return m ? parseInt(m[1]) * 12 + parseInt(m[2]) : 0; }
+  function toLbs(w) { var m = w.match(/(\d+)/); return m ? parseInt(m[1]) : 0; }
   var ROWS = [
-    { label:'HEIGHT',       va:a.height,      vb:b.height,      win: toInches(a.height) > toInches(b.height) ? 'a' : toInches(b.height) > toInches(a.height) ? 'b' : 'tie' },
-    { label:'WEIGHT',       va:a.weight,      vb:b.weight,      win: toLbs(a.weight) > toLbs(b.weight) ? 'a' : toLbs(b.weight) > toLbs(a.weight) ? 'b' : 'tie' },
-    { label:'TITLES',       va:a.champsLabel, vb:b.champsLabel, win: a.championships > b.championships ? 'a' : b.championships > a.championships ? 'b' : 'tie' },
-    { label:'DEBUT',        va:a.debut,       vb:b.debut,       win: a.debut < b.debut ? 'a' : b.debut < a.debut ? 'b' : 'tie' },
-    { label:'FINISHER',     va:a.finisher,    vb:b.finisher,    win: 'none' },
-    { label:'HOMETOWN',     va:a.hometown,    vb:b.hometown,    win: 'none' },
-    { label:'BRAND',        va:a.brand,       vb:b.brand,       win: 'none' },
+    { label:'HEIGHT', va:a.height, vb:b.height, win: toInches(a.height) > toInches(b.height) ? 'a' : toInches(b.height) > toInches(a.height) ? 'b' : 'tie' },
+    { label:'WEIGHT', va:a.weight, vb:b.weight, win: toLbs(a.weight) > toLbs(b.weight) ? 'a' : toLbs(b.weight) > toLbs(a.weight) ? 'b' : 'tie' },
+    { label:'TITLES', va:a.champsLabel, vb:b.champsLabel, win: a.championships > b.championships ? 'a' : b.championships > a.championships ? 'b' : 'tie' },
+    { label:'DEBUT', va:a.debut, vb:b.debut, win: a.debut < b.debut ? 'a' : b.debut < a.debut ? 'b' : 'tie' },
+    { label:'FINISHER', va:a.finisher, vb:b.finisher, win: 'none' },
+    { label:'HOMETOWN', va:a.hometown, vb:b.hometown, win: 'none' },
+    { label:'BRAND', va:a.brand, vb:b.brand, win: 'none' },
   ];
-
-  /* ── badge colours ── */
   var BRAND_COLORS = { RAW:'#d40000', SmackDown:'#0055b3', Legend:'#c9a84c' };
   function brandColor(brand) { return BRAND_COLORS[brand] || '#888'; }
-
-  /* ── build HTML ── */
   var statRowsHTML = ROWS.map(function(r) {
-    var aWin = r.win === 'a';
-    var bWin = r.win === 'b';
-    return (
-      '<div style="display:grid;grid-template-columns:1fr 80px 1fr;border-top:1px solid #1e1e1e;">' +
-        /* LEFT value */
-        '<div style="padding:11px 16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:0.88rem;font-weight:700;' +
-          (aWin ? 'background:rgba(201,168,76,0.13);color:#e8c97a;' : 'color:#c0c0c0;') + '">' +
-          (aWin ? '<span style="margin-right:6px;font-size:0.75rem;color:#c9a84c;">✓</span>' : '') +
-          r.va +
-        '</div>' +
-        /* CENTER label */
-        '<div style="padding:11px 4px;display:flex;align-items:center;justify-content:center;background:#0a0a0a;border-left:1px solid #1e1e1e;border-right:1px solid #1e1e1e;font-size:0.58rem;font-weight:800;letter-spacing:2px;color:#555;text-align:center;line-height:1.3;">' +
-          r.label +
-        '</div>' +
-        /* RIGHT value */
-        '<div style="padding:11px 16px;display:flex;align-items:center;justify-content:flex-start;font-size:0.88rem;font-weight:700;' +
-          (bWin ? 'background:rgba(201,168,76,0.13);color:#e8c97a;' : 'color:#c0c0c0;') + '">' +
-          r.vb +
-          (bWin ? '<span style="margin-left:6px;font-size:0.75rem;color:#c9a84c;">✓</span>' : '') +
-        '</div>' +
-      '</div>'
-    );
+    var aWin = r.win === 'a'; var bWin = r.win === 'b';
+    return '<div style="display:grid;grid-template-columns:1fr 80px 1fr;border-top:1px solid #1e1e1e;">' +
+      '<div style="padding:11px 16px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:0.88rem;font-weight:700;' + (aWin ? 'background:rgba(201,168,76,0.13);color:#e8c97a;' : 'color:#c0c0c0;') + '">' + (aWin ? '<span style="margin-right:6px;font-size:0.75rem;color:#c9a84c;">✓</span>' : '') + r.va + '</div>' +
+      '<div style="padding:11px 4px;display:flex;align-items:center;justify-content:center;background:#0a0a0a;border-left:1px solid #1e1e1e;border-right:1px solid #1e1e1e;font-size:0.58rem;font-weight:800;letter-spacing:2px;color:#555;text-align:center;line-height:1.3;">' + r.label + '</div>' +
+      '<div style="padding:11px 16px;display:flex;align-items:center;justify-content:flex-start;font-size:0.88rem;font-weight:700;' + (bWin ? 'background:rgba(201,168,76,0.13);color:#e8c97a;' : 'color:#c0c0c0;') + '">' + r.vb + (bWin ? '<span style="margin-left:6px;font-size:0.75rem;color:#c9a84c;">✓</span>' : '') + '</div>' +
+    '</div>';
   }).join('');
-
-  /* ── score tally ── */
   var aScore = ROWS.filter(function(r) { return r.win === 'a'; }).length;
   var bScore = ROWS.filter(function(r) { return r.win === 'b'; }).length;
   var winner = aScore > bScore ? a.name + ' WINS' : bScore > aScore ? b.name + ' WINS' : 'TIE';
   var winColor = aScore > bScore ? brandColor(a.brand) : bScore > aScore ? brandColor(b.brand) : '#888';
-
   result.innerHTML =
-    /* ── top photos row ── */
     '<div style="display:grid;grid-template-columns:1fr 80px 1fr;border-radius:14px 14px 0 0;overflow:hidden;border:1px solid #1e1e1e;">' +
-
-      /* LEFT photo */
       '<div style="position:relative;height:360px;overflow:hidden;background:#111;">' +
-        '<img src="' + a.image + '" alt="' + a.name + '" ' +
-          'style="width:100%;height:100%;object-fit:cover;object-position:top center;" ' +
-          'onerror="this.style.opacity=0.2" />' +
-        /* gradient fade bottom */
+        '<img src="' + a.image + '" alt="' + a.name + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;" onerror="this.style.opacity=0.2" />' +
         '<div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.85) 100%);"></div>' +
-        /* brand stripe top */
         '<div style="position:absolute;top:0;left:0;right:0;height:4px;background:' + brandColor(a.brand) + ';"></div>' +
-        /* brand pill */
         '<span style="position:absolute;top:14px;left:14px;font-size:0.6rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border-radius:3px;background:' + brandColor(a.brand) + ';color:' + (a.brand === 'Legend' ? '#111' : '#fff') + ';">' + a.brand + '</span>' +
-        /* name */
-        '<div style="position:absolute;bottom:14px;left:14px;right:14px;">' +
-          '<div style="font-size:1.45rem;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,0.8);">' + a.name.toUpperCase() + '</div>' +
-          '<div style="font-size:0.68rem;font-weight:700;letter-spacing:2px;color:' + brandColor(a.brand) + ';margin-top:2px;">' + (a.nickname || '') + '</div>' +
-        '</div>' +
-        /* champion crown */
+        '<div style="position:absolute;bottom:14px;left:14px;right:14px;"><div style="font-size:1.45rem;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,0.8);">' + a.name.toUpperCase() + '</div><div style="font-size:0.68rem;font-weight:700;letter-spacing:2px;color:' + brandColor(a.brand) + ';margin-top:2px;">' + (a.nickname || '') + '</div></div>' +
         (a.isChampion ? '<div style="position:absolute;top:14px;right:14px;font-size:1.3rem;">👑</div>' : '') +
       '</div>' +
-
-      /* CENTER VS column — top half */
-      '<div style="background:#0a0a0a;border-left:1px solid #1e1e1e;border-right:1px solid #1e1e1e;display:flex;align-items:center;justify-content:center;">' +
-        '<div style="font-size:2rem;font-weight:900;color:#d40000;letter-spacing:3px;writing-mode:vertical-rl;text-orientation:mixed;text-shadow:0 0 20px rgba(212,0,0,0.5);">VS</div>' +
-      '</div>' +
-
-      /* RIGHT photo */
+      '<div style="background:#0a0a0a;border-left:1px solid #1e1e1e;border-right:1px solid #1e1e1e;display:flex;align-items:center;justify-content:center;"><div style="font-size:2rem;font-weight:900;color:#d40000;letter-spacing:3px;writing-mode:vertical-rl;text-orientation:mixed;text-shadow:0 0 20px rgba(212,0,0,0.5);">VS</div></div>' +
       '<div style="position:relative;height:360px;overflow:hidden;background:#111;">' +
-        '<img src="' + b.image + '" alt="' + b.name + '" ' +
-          'style="width:100%;height:100%;object-fit:cover;object-position:top center;" ' +
-          'onerror="this.style.opacity=0.2" />' +
+        '<img src="' + b.image + '" alt="' + b.name + '" style="width:100%;height:100%;object-fit:cover;object-position:top center;" onerror="this.style.opacity=0.2" />' +
         '<div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.85) 100%);"></div>' +
         '<div style="position:absolute;top:0;left:0;right:0;height:4px;background:' + brandColor(b.brand) + ';"></div>' +
         '<span style="position:absolute;top:14px;left:14px;font-size:0.6rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;border-radius:3px;background:' + brandColor(b.brand) + ';color:' + (b.brand === 'Legend' ? '#111' : '#fff') + ';">' + b.brand + '</span>' +
-        '<div style="position:absolute;bottom:14px;left:14px;right:14px;">' +
-          '<div style="font-size:1.45rem;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,0.8);">' + b.name.toUpperCase() + '</div>' +
-          '<div style="font-size:0.68rem;font-weight:700;letter-spacing:2px;color:' + brandColor(b.brand) + ';margin-top:2px;">' + (b.nickname || '') + '</div>' +
-        '</div>' +
+        '<div style="position:absolute;bottom:14px;left:14px;right:14px;"><div style="font-size:1.45rem;font-weight:900;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,0.8);">' + b.name.toUpperCase() + '</div><div style="font-size:0.68rem;font-weight:700;letter-spacing:2px;color:' + brandColor(b.brand) + ';margin-top:2px;">' + (b.nickname || '') + '</div></div>' +
         (b.isChampion ? '<div style="position:absolute;top:14px;right:14px;font-size:1.3rem;">👑</div>' : '') +
       '</div>' +
     '</div>' +
-
-    /* ── stat rows ── */
-    '<div style="border:1px solid #1e1e1e;border-top:none;border-radius:0 0 0 0;">' +
-      statRowsHTML +
-    '</div>' +
-
-    /* ── winner banner ── */
+    '<div style="border:1px solid #1e1e1e;border-top:none;">' + statRowsHTML + '</div>' +
     '<div style="border:1px solid #1e1e1e;border-top:none;border-radius:0 0 14px 14px;background:#0a0a0a;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">' +
-      '<div style="display:flex;gap:20px;">' +
-        '<span style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#555;">' + a.name + ' &nbsp;<span style="color:#c9a84c;font-size:1rem;">' + aScore + '</span></span>' +
-        '<span style="color:#333;">—</span>' +
-        '<span style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#555;">' + b.name + ' &nbsp;<span style="color:#c9a84c;font-size:1rem;">' + bScore + '</span></span>' +
-      '</div>' +
+      '<div style="display:flex;gap:20px;"><span style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#555;">' + a.name + ' &nbsp;<span style="color:#c9a84c;font-size:1rem;">' + aScore + '</span></span><span style="color:#333;">—</span><span style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#555;">' + b.name + ' &nbsp;<span style="color:#c9a84c;font-size:1rem;">' + bScore + '</span></span></div>' +
       '<div style="font-size:0.75rem;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:' + winColor + ';text-shadow:0 0 12px ' + winColor + '44;">' + winner + '</div>' +
     '</div>';
-
   result.classList.remove('visible');
   requestAnimationFrame(function() { result.classList.add('visible'); });
 }
 
-// Compare dock (from card buttons)
 function updateCompareDock() {
-  var dock = document.getElementById('compare-dock');
-  var slot1 = document.getElementById('dock-slot-1');
-  var slot2 = document.getElementById('dock-slot-2');
-  var compareBtn = document.getElementById('dock-compare-btn');
-  var hasAny = compareSlots[0] || compareSlots[1];
-
-  if (!hasAny) { dock.classList.add('hidden'); return; }
+  var dock = document.getElementById('compare-dock'); var slot1 = document.getElementById('dock-slot-1'); var slot2 = document.getElementById('dock-slot-2'); var compareBtn = document.getElementById('dock-compare-btn');
+  if (!compareSlots[0] && !compareSlots[1]) { dock.classList.add('hidden'); return; }
   dock.classList.remove('hidden');
-
-  function slotHTML(id) {
-    if (!id) return '<span class="dock-empty">Pick Fighter</span>';
-    var s = SUPERSTARS.find(function(x) { return x.id === id; });
-    return '<img src="' + s.image + '" alt="' + s.name + '" /><span>' + s.name + '</span>';
-  }
-  slot1.innerHTML = slotHTML(compareSlots[0]);
-  slot2.innerHTML = slotHTML(compareSlots[1]);
+  function slotHTML(id) { if (!id) return '<span class="dock-empty">Pick Fighter</span>'; var s = SUPERSTARS.find(function(x) { return x.id === id; }); return '<img src="' + s.image + '" alt="' + s.name + '" /><span>' + s.name + '</span>'; }
+  slot1.innerHTML = slotHTML(compareSlots[0]); slot2.innerHTML = slotHTML(compareSlots[1]);
   compareBtn.disabled = !(compareSlots[0] && compareSlots[1]);
 }
-
 document.getElementById('dock-compare-btn').addEventListener('click', function() {
-  if (compareSlots[0] && compareSlots[1]) {
-    document.getElementById('compare-select-1').value = compareSlots[0];
-    document.getElementById('compare-select-2').value = compareSlots[1];
-    runCompare(compareSlots[0], compareSlots[1]);
-    document.getElementById('comparison').scrollIntoView({ behavior: 'smooth' });
-  }
+  if (compareSlots[0] && compareSlots[1]) { document.getElementById('compare-select-1').value = compareSlots[0]; document.getElementById('compare-select-2').value = compareSlots[1]; runCompare(compareSlots[0], compareSlots[1]); document.getElementById('comparison').scrollIntoView({ behavior: 'smooth' }); }
 });
 document.getElementById('dock-clear-btn').addEventListener('click', function() {
-  compareSlots = [null, null];
-  updateCompareDock();
-  document.querySelectorAll('.compare-add-btn').forEach(function(btn) {
-    btn.textContent = '⚔ Add to Compare';
-    btn.classList.remove('added');
-  });
+  compareSlots = [null, null]; updateCompareDock();
+  document.querySelectorAll('.compare-add-btn').forEach(function(btn) { btn.textContent = '⚔ Add to Compare'; btn.classList.remove('added'); });
 });
 
-/* ═════════════════════════════════════════════════════════════
-   RENDER HELPERS
-   ═════════════════════════════════════════════════════════════ */
-var revealObserver = new IntersectionObserver(function(entries) {
-  entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
-}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
+/* RENDER */
+var revealObserver = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 function observeRevealElements() { document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); }); }
-
-var imgObserver = new IntersectionObserver(function(entries) {
-  entries.forEach(function(e) {
-    if (e.isIntersecting) { var img = e.target; if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); imgObserver.unobserve(img); } }
-  });
-}, { rootMargin: '200px 0px' });
+var imgObserver = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) { var img = e.target; if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); imgObserver.unobserve(img); } } }); }, { rootMargin: '200px 0px' });
 function observeLazyImages() { document.querySelectorAll('img[data-src]').forEach(function(img) { imgObserver.observe(img); }); }
-
 function brandClass(brand) { return { RAW:'raw', SmackDown:'smackdown', Legend:'legend' }[brand] || 'raw'; }
-
 var currentBrand = 'all', currentSearch = '', currentDivision = 'all';
 
 function renderSuperstars(list) {
-  var grid = document.getElementById('superstarsGrid');
-  var noRes = document.getElementById('noResults');
-  grid.innerHTML = '';
+  var grid = document.getElementById('superstarsGrid'); var noRes = document.getElementById('noResults'); grid.innerHTML = '';
   if (!list.length) { noRes.classList.remove('hidden'); return; }
   noRes.classList.add('hidden');
-
   list.forEach(function(s, i) {
-    var card = document.createElement('article');
-    card.className = 'superstar-card';
-    card.style.animationDelay = (i * 0.05) + 's';
+    var card = document.createElement('article'); card.className = 'superstar-card'; card.style.animationDelay = (i * 0.05) + 's';
     var crown = s.isChampion ? '<span class="champ-crown">👑</span>' : '';
     var divBadge = s.division === 'Women' ? '<span class="division-badge">♀ Women\'s</span>' : '';
-
     card.innerHTML =
       '<div class="card-img-wrap">' +
         '<img data-src="' + s.image + '" src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 440 280\'%3E%3Crect fill=\'%23161616\' width=\'440\' height=\'280\'/%3E%3Ctext fill=\'%23333\' font-size=\'60\' text-anchor=\'middle\' x=\'220\' y=\'160\'%3E🥊%3C/text%3E%3C/svg%3E" alt="' + s.name + '" loading="lazy" />' +
-        '<span class="brand-badge ' + brandClass(s.brand) + '">' + s.brand + '</span>' +
-        divBadge + crown +
+        '<span class="brand-badge ' + brandClass(s.brand) + '">' + s.brand + '</span>' + divBadge + crown +
         '<div class="card-hover-overlay">' +
           '<div class="overlay-stat"><span>Debut</span><span>' + s.debut + '</span></div>' +
           '<div class="overlay-stat"><span>Hometown</span><span>' + s.hometown + '</span></div>' +
@@ -1515,83 +1123,28 @@ function renderSuperstars(list) {
       '<div class="card-body">' +
         '<h3 class="card-name">' + s.name + '</h3>' +
         '<p class="card-finisher">⚡ ' + s.finisher + '</p>' +
-        '<div class="card-meta">' +
-          '<span class="card-tag">📏 ' + s.height + '</span>' +
-          '<span class="card-tag">⚖️ ' + s.weight + '</span>' +
-          '<span class="card-tag">Est. ' + s.debut + '</span>' +
-        '</div>' +
+        '<div class="card-meta"><span class="card-tag">📏 ' + s.height + '</span><span class="card-tag">⚖️ ' + s.weight + '</span><span class="card-tag">Est. ' + s.debut + '</span></div>' +
         '<p class="card-champs">🏆 ' + s.champsLabel + '</p>' +
         '<button class="music-btn" data-id="' + s.id + '"><span>Entrance Music</span></button>' +
         '<button class="compare-add-btn" data-id="' + s.id + '">⚔ Add to Compare</button>' +
       '</div>';
-
-    // Heart btn
     var liked = Auth.isFavorite(s.id);
-    var heart = document.createElement('button');
-    heart.className = 'heart-btn';
-    heart.dataset.id = s.id;
-    heart.title = liked ? 'Remove from Favourites' : 'Add to Favourites';
-    heart.textContent = liked ? '❤️' : '🤍';
-    heart.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var nowLiked = Auth.toggleFavorite(s.id);
-      heart.textContent = nowLiked ? '❤️' : '🤍';
-      heart.style.transform = 'scale(1.35)';
-      setTimeout(function() { heart.style.transform = ''; }, 200);
-      renderFavourites(); updateFavCount();
-    });
+    var heart = document.createElement('button'); heart.className = 'heart-btn'; heart.dataset.id = s.id; heart.title = liked ? 'Remove from Favourites' : 'Add to Favourites'; heart.textContent = liked ? '❤️' : '🤍';
+    heart.addEventListener('click', function(e) { e.stopPropagation(); var nowLiked = Auth.toggleFavorite(s.id); heart.textContent = nowLiked ? '❤️' : '🤍'; heart.style.transform = 'scale(1.35)'; setTimeout(function() { heart.style.transform = ''; }, 200); renderFavourites(); updateFavCount(); });
     card.querySelector('.card-img-wrap').appendChild(heart);
-
-    // Music btn
-    card.querySelector('.music-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      MusicPlayer.play(s.id);
-    });
-
-    // Compare add btn
+    card.querySelector('.music-btn').addEventListener('click', function(e) { e.stopPropagation(); MusicPlayer.play(s.id); });
     card.querySelector('.compare-add-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      var btn = e.currentTarget;
-      var id = s.id;
-      if (compareSlots[0] === id || compareSlots[1] === id) {
-        // Remove
-        if (compareSlots[0] === id) compareSlots[0] = null;
-        else compareSlots[1] = null;
-        btn.textContent = '⚔ Add to Compare';
-        btn.classList.remove('added');
-      } else if (!compareSlots[0]) {
-        compareSlots[0] = id;
-        btn.textContent = '✓ Fighter 1';
-        btn.classList.add('added');
-      } else if (!compareSlots[1]) {
-        compareSlots[1] = id;
-        btn.textContent = '✓ Fighter 2';
-        btn.classList.add('added');
-      } else {
-        // Replace slot 1
-        var prevId = compareSlots[0];
-        compareSlots[0] = id;
-        btn.textContent = '✓ Fighter 1';
-        btn.classList.add('added');
-        document.querySelectorAll('.compare-add-btn').forEach(function(b) {
-          if (b.dataset.id === prevId) { b.textContent = '⚔ Add to Compare'; b.classList.remove('added'); }
-        });
-      }
+      e.stopPropagation(); var btn = e.currentTarget; var id = s.id;
+      if (compareSlots[0] === id || compareSlots[1] === id) { if (compareSlots[0] === id) compareSlots[0] = null; else compareSlots[1] = null; btn.textContent = '⚔ Add to Compare'; btn.classList.remove('added'); }
+      else if (!compareSlots[0]) { compareSlots[0] = id; btn.textContent = '✓ Fighter 1'; btn.classList.add('added'); }
+      else if (!compareSlots[1]) { compareSlots[1] = id; btn.textContent = '✓ Fighter 2'; btn.classList.add('added'); }
+      else { var prevId = compareSlots[0]; compareSlots[0] = id; btn.textContent = '✓ Fighter 1'; btn.classList.add('added'); document.querySelectorAll('.compare-add-btn').forEach(function(b) { if (b.dataset.id === prevId) { b.textContent = '⚔ Add to Compare'; b.classList.remove('added'); } }); }
       updateCompareDock();
     });
-
-    // Card click → profile
-    card.addEventListener('click', function(e) {
-      if (e.target.closest('.music-btn, .heart-btn, .compare-add-btn')) return;
-      openProfile(s.id);
-    });
-
+    card.addEventListener('click', function(e) { if (e.target.closest('.music-btn, .heart-btn, .compare-add-btn')) return; openProfile(s.id); });
     grid.appendChild(card);
   });
-
-  observeLazyImages();
-  renderFavourites();
-  updateFavCount();
+  observeLazyImages(); renderFavourites(); updateFavCount();
 }
 
 function getFiltered() {
@@ -1619,11 +1172,8 @@ var eventsAudioObj = null;
 function renderEvents() {
   var grid = document.getElementById('eventsGrid'); if (!grid) return;
   WWE_EVENTS.forEach(function(ev, i) {
-    var card = document.createElement('article'); card.className = 'event-card reveal';
-    card.style.cssText = '--event-color:' + ev.color + ';animation-delay:' + (i * 0.08) + 's;';
-    var histRows = ev.history.map(function(h) {
-      return '<div class="history-item"><div class="history-year">' + h.year + '</div><div class="history-detail">' + h.winner + '<span>' + h.location + '</span></div></div>';
-    }).join('');
+    var card = document.createElement('article'); card.className = 'event-card reveal'; card.style.cssText = '--event-color:' + ev.color + ';animation-delay:' + (i * 0.08) + 's;';
+    var histRows = ev.history.map(function(h) { return '<div class="history-item"><div class="history-year">' + h.year + '</div><div class="history-detail">' + h.winner + '<span>' + h.location + '</span></div></div>'; }).join('');
     card.innerHTML =
       '<div class="event-banner"><img class="event-logo" src="' + ev.logo + '" alt="' + ev.name + '" onerror="this.style.display=\'none\'"><h3 class="event-name">' + ev.name + '</h3><p class="event-subtitle">' + ev.subtitle + '</p></div>' +
       '<div class="event-body"><div class="event-meta-row"><span class="event-tag">' + ev.date + '</span><span class="event-tag">' + ev.location + '</span></div><div class="event-main-event"><strong>Main Event</strong>' + ev.mainEvent + '</div><p class="event-desc">' + ev.desc + '</p>' +
@@ -1633,23 +1183,17 @@ function renderEvents() {
   });
   grid.querySelectorAll('.event-music-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
-      var src = btn.dataset.src; var label = btn.dataset.label; var name = btn.dataset.name;
-      if (eventsAudioObj && eventsAudioObj.src === src) {
-        if (eventsAudioObj.audio.paused) { eventsAudioObj.audio.play(); btn.textContent = '⏸ Pause'; }
-        else { eventsAudioObj.audio.pause(); btn.textContent = '🎵 Theme'; }
-        return;
-      }
+      var src = btn.dataset.src;
+      if (eventsAudioObj && eventsAudioObj.src === src) { if (eventsAudioObj.audio.paused) { eventsAudioObj.audio.play(); btn.textContent = '⏸ Pause'; } else { eventsAudioObj.audio.pause(); btn.textContent = '🎵 Theme'; } return; }
       if (eventsAudioObj) { eventsAudioObj.audio.pause(); if (eventsAudioObj.btnEl) { eventsAudioObj.btnEl.classList.remove('playing'); eventsAudioObj.btnEl.textContent = '🎵 Theme'; } }
       var a = new Audio(src); a.volume = 0.7; a.play().catch(function(e) {});
       a.addEventListener('ended', function() { btn.classList.remove('playing'); btn.textContent = '🎵 Theme'; eventsAudioObj = null; });
-      eventsAudioObj = { src: src, audio: a, btnEl: btn };
-      btn.classList.add('playing'); btn.textContent = '⏸ Pause';
+      eventsAudioObj = { src: src, audio: a, btnEl: btn }; btn.classList.add('playing'); btn.textContent = '⏸ Pause';
     });
   });
   grid.querySelectorAll('.event-history-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
-      var id = btn.dataset.evId; var panel = document.getElementById('history-' + id);
-      var open = panel.classList.contains('open');
+      var id = btn.dataset.evId; var panel = document.getElementById('history-' + id); var open = panel.classList.contains('open');
       document.querySelectorAll('.event-history-panel.open').forEach(function(p) { p.classList.remove('open'); });
       document.querySelectorAll('.event-history-btn.open').forEach(function(b) { b.classList.remove('open'); b.textContent = '📜 History'; });
       if (!open) { panel.classList.add('open'); btn.classList.add('open'); btn.textContent = '▲ Close'; }
@@ -1660,13 +1204,8 @@ function renderEvents() {
 
 function renderFavourites() {
   var grid = document.getElementById('fav-grid'); var sub = document.getElementById('fav-section-sub'); if (!grid) return;
-  var favIds = Auth.getFavorites();
-  var favList = SUPERSTARS.filter(function(s) { return favIds.indexOf(s.id) > -1; });
-  if (!favList.length) {
-    grid.innerHTML = '<p style="color:#555;font-size:0.9rem;padding:20px 0;">No favourites yet — click 🤍 on any superstar card.</p>';
-    if (sub) sub.textContent = 'Like a superstar by clicking the 🤍 on their card';
-    return;
-  }
+  var favIds = Auth.getFavorites(); var favList = SUPERSTARS.filter(function(s) { return favIds.indexOf(s.id) > -1; });
+  if (!favList.length) { grid.innerHTML = '<p style="color:#555;font-size:0.9rem;padding:20px 0;">No favourites yet — click 🤍 on any superstar card.</p>'; if (sub) sub.textContent = 'Like a superstar by clicking the 🤍 on their card'; return; }
   if (sub) sub.textContent = favList.length + ' superstar' + (favList.length > 1 ? 's' : '') + ' liked';
   grid.innerHTML = favList.map(function(s) {
     return '<article class="superstar-card" onclick="openProfile(\'' + s.id + '\')" style="cursor:pointer;">' +
@@ -1677,25 +1216,13 @@ function renderFavourites() {
   }).join('');
 }
 
-/* ═════════════════════════════════════════════════════════════
-   DIVISION TOGGLE & ROSTER COUNT
-   ═════════════════════════════════════════════════════════════ */
 function injectDivisionToggle() {
   if (document.getElementById('divisionFilters')) return;
   var bf = document.querySelector('.brand-filters'); if (!bf) return;
-  var wrapper = document.createElement('div');
-  wrapper.id = 'divisionFilters'; wrapper.className = 'brand-filters division-filters reveal'; wrapper.style.marginTop = '-24px';
-  wrapper.innerHTML = '<span style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--clr-muted);align-self:center;font-weight:700;">Division:</span>' +
-    '<button class="filter-btn active" data-division="all">All</button>' +
-    '<button class="filter-btn" data-division="men" style="border-color:rgba(0,85,179,0.4);color:#5599dd;">Men</button>' +
-    '<button class="filter-btn women-btn" data-division="women">Women</button>';
+  var wrapper = document.createElement('div'); wrapper.id = 'divisionFilters'; wrapper.className = 'brand-filters division-filters reveal'; wrapper.style.marginTop = '-24px';
+  wrapper.innerHTML = '<span style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--clr-muted);align-self:center;font-weight:700;">Division:</span><button class="filter-btn active" data-division="all">All</button><button class="filter-btn" data-division="men" style="border-color:rgba(0,85,179,0.4);color:#5599dd;">Men</button><button class="filter-btn women-btn" data-division="women">Women</button>';
   bf.insertAdjacentElement('afterend', wrapper);
-  wrapper.querySelectorAll('[data-division]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      wrapper.querySelectorAll('[data-division]').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active'); currentDivision = btn.dataset.division; applyFilters();
-    });
-  });
+  wrapper.querySelectorAll('[data-division]').forEach(function(btn) { btn.addEventListener('click', function() { wrapper.querySelectorAll('[data-division]').forEach(function(b) { b.classList.remove('active'); }); btn.classList.add('active'); currentDivision = btn.dataset.division; applyFilters(); }); });
 }
 
 var superstarsGrid = document.getElementById('superstarsGrid');
@@ -1705,92 +1232,42 @@ new MutationObserver(function() {
   el.textContent = showing === 0 ? '' : showing === total ? 'Showing all ' + total + ' superstars' : 'Showing ' + showing + ' of ' + total + ' superstars';
 }).observe(superstarsGrid, { childList: true });
 
-/* ═════════════════════════════════════════════════════════════
-   STAT COUNTERS
-   ═════════════════════════════════════════════════════════════ */
 function animateCounter(el, target, dur) {
   var start = performance.now();
   function upd(ts) { var p = Math.min((ts - start) / (dur || 1800), 1); el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target); if (p < 1) requestAnimationFrame(upd); }
   requestAnimationFrame(upd);
 }
-var aboutSection = document.getElementById('about');
-new IntersectionObserver(function(entries) {
-  if (entries[0].isIntersecting) { document.querySelectorAll('.stat-number').forEach(function(el) { animateCounter(el, parseInt(el.dataset.target, 10)); }); }
-}, { threshold: 0.4 }).observe(aboutSection);
+new IntersectionObserver(function(entries) { if (entries[0].isIntersecting) { document.querySelectorAll('.stat-number').forEach(function(el) { animateCounter(el, parseInt(el.dataset.target, 10)); }); } }, { threshold: 0.4 }).observe(document.getElementById('about'));
 
-/* ═════════════════════════════════════════════════════════════
-   MAIN SITE INIT
-   ═════════════════════════════════════════════════════════════ */
+/* INIT */
 function initSite() {
-  var navbar = document.getElementById('navbar');
-  var burger = document.getElementById('burger');
-  var navLinksEl = document.getElementById('nav-links');
-
+  var navbar = document.getElementById('navbar'); var burger = document.getElementById('burger'); var navLinksEl = document.getElementById('nav-links');
   window.addEventListener('scroll', function() {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
-    var sections = ['home','superstars','comparison','events','championships','favourites','about'];
-    var current = 'home';
+    var sections = ['home','superstars','comparison','events','championships','favourites','about']; var current = 'home';
     sections.forEach(function(id) { var el = document.getElementById(id); if (el && window.scrollY >= el.offsetTop - 100) current = id; });
     document.querySelectorAll('.nav-link').forEach(function(link) { link.classList.toggle('active', link.getAttribute('href') === '#' + current); });
   });
-
   burger.addEventListener('click', function() { var open = navLinksEl.classList.toggle('open'); burger.classList.toggle('open', open); });
   navLinksEl.addEventListener('click', function(e) { if (e.target.classList.contains('nav-link')) { navLinksEl.classList.remove('open'); burger.classList.remove('open'); } });
-
-  // Theme
-  var themeToggle = document.getElementById('themeToggle');
-  var themeIcon = themeToggle.querySelector('.theme-icon');
+  var themeToggle = document.getElementById('themeToggle'); var themeIcon = themeToggle.querySelector('.theme-icon');
   function setTheme(t) { document.documentElement.setAttribute('data-theme', t); localStorage.setItem('wwe-theme', t); themeIcon.textContent = t === 'dark' ? '☀️' : '🌙'; }
   setTheme(localStorage.getItem('wwe-theme') || 'dark');
   themeToggle.addEventListener('click', function() { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
-
-  // Search
-  var searchInput = document.getElementById('superstarSearch');
-  var clearBtn = document.getElementById('clearSearch');
-  var deb;
+  var searchInput = document.getElementById('superstarSearch'); var clearBtn = document.getElementById('clearSearch'); var deb;
   searchInput.addEventListener('input', function() { currentSearch = searchInput.value; clearBtn.style.display = currentSearch ? 'block' : 'none'; clearTimeout(deb); deb = setTimeout(applyFilters, 200); });
   clearBtn.addEventListener('click', function() { searchInput.value = ''; currentSearch = ''; clearBtn.style.display = 'none'; searchInput.focus(); applyFilters(); });
   clearBtn.style.display = 'none';
-
-  // Brand filters
-  document.querySelectorAll('.filter-btn[data-brand]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.filter-btn[data-brand]').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active'); currentBrand = btn.dataset.brand; applyFilters();
-    });
-  });
-
-  // Smooth scroll
-  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-    anchor.addEventListener('click', function(e) {
-      var target = document.querySelector(anchor.getAttribute('href')); if (!target) return;
-      e.preventDefault();
-      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
-    });
-  });
-
-  // Back to top
+  document.querySelectorAll('.filter-btn[data-brand]').forEach(function(btn) { btn.addEventListener('click', function() { document.querySelectorAll('.filter-btn[data-brand]').forEach(function(b) { b.classList.remove('active'); }); btn.classList.add('active'); currentBrand = btn.dataset.brand; applyFilters(); }); });
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) { anchor.addEventListener('click', function(e) { var target = document.querySelector(anchor.getAttribute('href')); if (!target) return; e.preventDefault(); window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }); });
   var btt = document.getElementById('backToTop');
   window.addEventListener('scroll', function() { btt.style.display = window.scrollY > 400 ? 'block' : 'none'; });
   btt.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-  // Add favourites link if missing
-  if (!document.querySelector('a[href="#favourites"]')) {
-    var li = document.createElement('li'); li.innerHTML = '<a href="#favourites" class="nav-link">❤️ Favs</a>'; navLinksEl.appendChild(li);
-  }
-
-  injectDivisionToggle();
-  initCompareSelects();
-  renderSuperstars(SUPERSTARS);
-  renderChampionships();
-  renderEvents();
-  observeRevealElements();
-  observeLazyImages();
-
+  if (!document.querySelector('a[href="#favourites"]')) { var li = document.createElement('li'); li.innerHTML = '<a href="#favourites" class="nav-link">❤️ Favs</a>'; navLinksEl.appendChild(li); }
+  injectDivisionToggle(); initCompareSelects(); renderSuperstars(SUPERSTARS); renderChampionships(); renderEvents(); observeRevealElements(); observeLazyImages();
   window.SUPERSTARS = SUPERSTARS;
 }
 
-// Boot
 if (Auth.isLoggedIn()) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSite);
   else initSite();
@@ -1798,10 +1275,3 @@ if (Auth.isLoggedIn()) {
 </script>
 </body>
 </html>
-<!----@keyframes cardRotateSpin {
-  0%   { transform: rotateY(0deg) translateY(-9px); }
-  25%  { transform: rotateY(90deg) translateY(-9px) scale(0.92); }
-  50%  { transform: rotateY(180deg) translateY(-9px); }
-  75%  { transform: rotateY(270deg) translateY(-9px) scale(0.92); }
-  100% { transform: rotateY(360deg) translateY(-9px); }
-}-->>
