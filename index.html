@@ -146,6 +146,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .auth-input::placeholder { color: #444; }
 .auth-submit { width: 100%; padding: 13px; background: var(--clr-red); color: #fff; border-radius: 8px; font-family: var(--font-body); font-weight: 700; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(212,0,0,0.35); margin-top: 4px; }
 .auth-submit:hover { background: var(--clr-red-dark); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(212,0,0,0.5); }
+.auth-guest { width: 100%; padding: 12px; background: transparent; color: var(--clr-gold); border: 1px solid var(--clr-gold); border-radius: 8px; font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
+.auth-guest:hover { background: var(--clr-gold); color: #000; }
 .auth-error { background: rgba(212,0,0,0.12); border: 1px solid rgba(212,0,0,0.3); border-radius: 6px; padding: 10px 14px; font-size: 0.82rem; color: #ff6666; text-align: center; }
 .auth-panel { display: none; }
 .auth-panel.active { display: flex; flex-direction: column; gap: 14px; }
@@ -486,6 +488,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
       <input class="auth-input" id="login-pass" type="password" placeholder="Password" autocomplete="current-password" />
       <div class="auth-error hidden" id="login-error"></div>
       <button class="auth-submit" onclick="handleLogin()">Enter the Universe</button>
+      <button class="auth-guest" onclick="handleGuest()">Try as guest</button>
     </div>
     <div class="auth-panel" id="panel-register">
       <input class="auth-input" id="reg-user" type="text" placeholder="Username" autocomplete="username" />
@@ -822,6 +825,12 @@ function handleLogin() {
   var res = Auth.login(document.getElementById('login-user').value, document.getElementById('login-pass').value);
   if (!res.ok) { showAuthError('login', res.msg); return; }
   onAuthSuccess(res.user);
+}
+/* Guest: no account needed. Favourites are kept in this browser until logout. */
+function handleGuest() {
+  var guest = { id: 'guest', username: 'Guest', favorites: [] };
+  Auth.saveCurrentUser(guest);
+  onAuthSuccess(guest);
 }
 function handleRegister() {
   hideAuthError('register');
